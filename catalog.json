@@ -1,5 +1,48 @@
 [
   {
+    "id": "pack-20261217-191237",
+    "created_at": "2026-12-17T19:13:02.097676",
+    "theme_zh": "朱砂风阶花园",
+    "title_en": "Cinnabar Cliff Terraces",
+    "description_en": "A sun-drenched series of nine impasto oil paintings where vermilion poppies, cobalt sea, and lemon light cascade down terraced coastal gardens. Each piece pairs Fauvist color with rich palette-knife texture for a vivid, collectible vertical composition.",
+    "tags": [
+      "impasto",
+      "fauvism",
+      "oilpainting",
+      "coastal",
+      "botanical",
+      "ioswallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_preview_09.jpg"
+    ],
+    "zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_Pack.zip",
+    "preview_zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_Preview_Pack.zip",
+    "raw_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-191237/pack-20261217-191237_4K_09.jpg"
+    ]
+  },
+  {
     "id": "pack-20261217-181806",
     "created_at": "2026-12-17T18:18:26.744546",
     "theme_zh": "星盐暮光台",
