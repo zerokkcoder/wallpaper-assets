@@ -1,0 +1,117 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  cover?: string;
+}
+
+const { title, description, cover } = Astro.props;
+const siteName = "Wallpaper Folio";
+const documentTitle = `${title} | ${siteName}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {cover && <meta property="og:image" content={cover} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-width">
+        <a class="wordmark" href="/">
+          <img src="/favicon.svg" width="30" height="30" alt="" />
+          {siteName}
+        </a>
+      </div>
+    </header>
+    <main class="site-width">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --paper: #faf7ef;
+    --mat: #eee8dc;
+    --ink: #27251f;
+    --muted: #625d51;
+    --line: #d8cfbe;
+    --accent: #8a4a36;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem / 1.55 var(--sans);
+  }
+
+  .site-width {
+    width: min(100%, 87rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  .site-header {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: inherit;
+    font: 1.55rem / 1 var(--serif);
+    text-decoration: none;
+  }
+
+  .wordmark:hover {
+    color: var(--accent);
+  }
+
+  h1, h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+
+  a, button, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

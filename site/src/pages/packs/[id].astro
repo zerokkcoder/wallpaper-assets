@@ -1,0 +1,274 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { loadCatalog } from "../../lib/catalog";
+
+export function getStaticPaths() {
+  return loadCatalog().map((pack) => ({
+    params: { id: pack.id },
+    props: { pack },
+  }));
+}
+
+const { pack } = Astro.props;
+const images = [pack.cover_url, ...pack.preview_urls];
+---
+
+<SiteLayout title={`${pack.title_en} — 4K Phone Wallpaper Pack`} description={pack.description_en} cover={pack.cover_url}>
+  <a class="pack-back" href="/">
+    <span aria-hidden="true">←</span>
+    Back to all wallpapers
+  </a>
+
+  <article class="pack-detail">
+    <header class="pack-heading">
+      <h1>{pack.title_en}</h1>
+      <p class="pack-specs">{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
+    </header>
+
+    <section class="gallery" aria-label="Wallpaper gallery">
+      <ul
+        id="pack-images"
+        class="gallery-slides"
+        role="list"
+        tabindex={images.length > 1 ? 0 : undefined}
+      >
+        {images.map((url, index) => (
+          <li class="gallery-slide">
+            <img
+              src={url}
+              alt={index === 0 ? `${pack.title_en} nine-wallpaper cover` : `${pack.title_en} preview ${index}`}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+          </li>
+        ))}
+      </ul>
+      {images.length > 1 && (
+        <div id="gallery-controls" class="gallery-controls" hidden>
+          <button type="button" aria-label="Previous image" aria-controls="pack-images" aria-disabled="true">
+            <span class="gallery-chevron" aria-hidden="true"></span>
+          </button>
+          <output aria-label="Image position">1 / {images.length}</output>
+          <button type="button" aria-label="Next image" aria-controls="pack-images">
+            <span class="gallery-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+      )}
+    </section>
+
+    {pack.description_en && <p class="pack-description">{pack.description_en}</p>}
+  </article>
+</SiteLayout>
+
+<style>
+  .pack-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-top: clamp(0.75rem, 2.75vw, 2.5rem);
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .pack-back:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pack-detail {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-areas: "heading" "gallery" "description";
+    padding-block: clamp(0.55rem, 1.5vw, 1.25rem) 4rem;
+  }
+
+  .pack-heading {
+    grid-area: heading;
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(2.65rem, 6vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pack-specs {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .pack-description {
+    grid-area: description;
+    max-width: 51ch;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    line-height: 1.7;
+  }
+
+  .gallery {
+    grid-area: gallery;
+    min-width: 0;
+  }
+
+  .gallery-slides {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--mat);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--mat);
+  }
+
+  .gallery-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    height: min(120vw, 65svh);
+    padding: clamp(0.35rem, 1.15vw, 0.85rem);
+  }
+
+  .gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery-controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(4.25rem, auto) 2.75rem;
+    align-items: center;
+    width: max-content;
+    margin: 0.9rem auto 0;
+    padding: 0.15rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mat) 45%, var(--paper));
+  }
+
+  .gallery-controls output {
+    padding-inline: 0.65rem;
+    border-inline: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .gallery-controls button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .gallery-chevron {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: translateX(-0.1rem) rotate(45deg);
+  }
+
+  .gallery-controls button:first-child .gallery-chevron {
+    transform: translateX(0.1rem) rotate(225deg);
+  }
+
+  .gallery-controls button[aria-disabled="true"] {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  .gallery-controls button:not([aria-disabled="true"]):hover {
+    background: var(--mat);
+    color: var(--accent);
+  }
+
+  @media (min-width: 52rem) {
+    .pack-detail {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas: "gallery heading" "gallery description";
+      align-items: start;
+      gap: 1.55rem clamp(2rem, 6vw, 6rem);
+    }
+
+    .pack-heading {
+      padding-top: clamp(0.5rem, 3vw, 2.5rem);
+    }
+
+    .gallery-slide {
+      height: min(74svh, 45rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-slides {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  const slides = document.querySelector<HTMLUListElement>("#pack-images");
+  const controls = document.querySelector<HTMLDivElement>("#gallery-controls");
+  const position = controls?.querySelector("output");
+  const [previousButton, nextButton] = controls?.querySelectorAll("button") ?? [];
+
+  if (slides && controls && position && previousButton && nextButton) {
+    const total = slides.children.length;
+    const currentIndex = () => Math.round(slides.scrollLeft / slides.clientWidth);
+
+    const goTo = (index: number) => {
+      const target = Math.max(0, Math.min(index, total - 1));
+      slides.scrollTo({ left: target * slides.clientWidth });
+    };
+
+    const updateControls = () => {
+      const index = currentIndex();
+      const label = `${index + 1} / ${total}`;
+      if (position.value !== label) position.value = label;
+      previousButton.setAttribute("aria-disabled", String(index === 0));
+      nextButton.setAttribute("aria-disabled", String(index === total - 1));
+    };
+
+    previousButton.addEventListener("click", () => goTo(currentIndex() - 1));
+    nextButton.addEventListener("click", () => goTo(currentIndex() + 1));
+    slides.addEventListener("scroll", updateControls, { passive: true });
+    slides.addEventListener("keydown", (event) => {
+      const index = currentIndex();
+      switch (event.key) {
+        case "ArrowLeft": goTo(index - 1); break;
+        case "ArrowRight": goTo(index + 1); break;
+        case "Home": goTo(0); break;
+        case "End": goTo(total - 1); break;
+        default: return;
+      }
+      event.preventDefault();
+    });
+
+    updateControls();
+    controls.hidden = false;
+  }
+</script>

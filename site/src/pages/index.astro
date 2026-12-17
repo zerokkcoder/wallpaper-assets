@@ -1,0 +1,291 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { loadCatalog } from "../lib/catalog";
+
+const packs = loadCatalog().map((pack) => ({
+  ...pack,
+  tags: [...new Set(pack.tags.map((tag) => tag.trim()))],
+}));
+const tagCounts = new Map<string, number>();
+for (const { tags } of packs) {
+  for (const tag of tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const popularTags = [...tagCounts]
+  .sort(([left, leftCount], [right, rightCount]) => rightCount - leftCount || left.localeCompare(right))
+  .slice(0, 4)
+  .map(([tag]) => tag);
+const remainingTags = [...tagCounts.keys()]
+  .filter((tag) => !popularTags.includes(tag))
+  .sort((left, right) => left.localeCompare(right));
+
+const pageTitle = "4K Phone Wallpapers";
+const pageDescription =
+  "Browse themed 4K phone wallpaper packs in 2160 × 3840 and preview each collection for your lock screen.";
+---
+
+<SiteLayout title={pageTitle} description={pageDescription} cover={packs[0]?.cover_url}>
+  <div class="catalog">
+    <h1>4K Phone Wallpapers</h1>
+
+    {tagCounts.size > 0 && (
+      <section id="pack-filters" class="filters" aria-label="Filter wallpaper packs by tag">
+        <button type="button" class="filter-tag" data-filter="" aria-pressed="true">
+          All <span class="filter-count">{packs.length}</span>
+        </button>
+        {popularTags.map((tag) => (
+          <button type="button" class="filter-tag" data-filter={tag} aria-pressed="false">
+            {tag}
+          </button>
+        ))}
+        {remainingTags.length > 0 && (
+          <details class="more-filters">
+            <summary class="filter-tag">
+              All tags<span id="selected-extra-tag"></span>
+            </summary>
+            <div class="extra-tags">
+              {remainingTags.map((tag) => (
+                <button type="button" class="filter-tag" data-filter={tag} aria-pressed="false">
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
+        <p id="filter-status" class="visually-hidden" role="status"></p>
+      </section>
+    )}
+
+    {packs.length === 0 ? (
+      <p class="empty-catalog">No wallpaper packs available yet.</p>
+    ) : (
+      <section id="pack-grid" class="pack-grid" aria-label="Wallpaper packs">
+        {packs.map((pack, index) => (
+          <article data-tags={JSON.stringify(pack.tags)}>
+            <a class="pack-card" href={`/packs/${encodeURIComponent(pack.id)}/`}>
+              <div class="pack-cover">
+                <img src={pack.cover_url} alt="" loading={index < 2 ? "eager" : "lazy"} />
+              </div>
+              <h2>{pack.title_en}</h2>
+              <p>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
+            </a>
+          </article>
+        ))}
+      </section>
+    )}
+  </div>
+</SiteLayout>
+
+<style>
+  .catalog {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) 4rem;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+  }
+
+  .filters {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block: 1.25rem clamp(1.2rem, 2.4vw, 2rem);
+  }
+
+  .filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.82rem / 1.2 var(--sans);
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .filter-count {
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .filter-tag:hover {
+    border-color: var(--accent);
+  }
+
+  .filter-tag[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .filter-tag[aria-pressed="true"] .filter-count {
+    color: inherit;
+  }
+
+  summary.filter-tag {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "";
+    width: 0.38rem;
+    height: 0.38rem;
+    margin: -0.2rem 0.1rem 0 0.2rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  details[open] summary::after {
+    margin-top: 0.2rem;
+    transform: rotate(225deg);
+  }
+
+  #selected-extra-tag:empty {
+    display: none;
+  }
+
+  .extra-tags {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    top: calc(100% + 0.45rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    max-height: min(54svh, 27rem);
+    overflow-y: auto;
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--paper);
+    box-shadow: 0 0.7rem 1.8rem rgb(39 37 31 / 12%);
+  }
+
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 4vw, 2.75rem) clamp(0.75rem, 2vw, 1.7rem);
+  }
+
+  .pack-card {
+    display: block;
+    height: 100%;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pack-cover {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 0.7rem;
+    background: var(--mat);
+  }
+
+  .pack-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pack-card h2 {
+    font-size: clamp(1.3rem, 2.2vw, 2rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .pack-card:hover h2 {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.17em;
+  }
+
+  .pack-card p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  }
+
+  .empty-catalog {
+    color: var(--muted);
+  }
+
+  @media (min-width: 45rem) {
+    .pack-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pack-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("#pack-filters");
+  const buttons = filters?.querySelectorAll<HTMLButtonElement>("button[data-filter]");
+  const extraFilters = filters?.querySelector("details");
+  const extraTrigger = extraFilters?.querySelector("summary");
+  const extraSelection = filters?.querySelector("#selected-extra-tag");
+  const filterStatus = filters?.querySelector("#filter-status");
+  const cards = [...document.querySelectorAll<HTMLElement>("#pack-grid [data-tags]")].map((card) => ({
+    card,
+    tags: JSON.parse(card.dataset.tags ?? "[]") as string[],
+  }));
+
+  buttons?.forEach((button) => {
+    button.addEventListener("click", () => {
+      const tag = button.dataset.filter;
+      const fromExtraTags = extraFilters?.contains(button);
+      buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+
+      let visibleCount = 0;
+      for (const { card, tags } of cards) {
+        const visible = !tag || tags.includes(tag);
+        card.hidden = !visible;
+        visibleCount += Number(visible);
+      }
+
+      if (extraSelection) extraSelection.textContent = fromExtraTags ? ` · ${tag}` : "";
+      if (extraFilters?.open) {
+        extraFilters.open = false;
+        if (fromExtraTags) extraTrigger?.focus();
+      }
+      if (filterStatus) {
+        const noun = visibleCount === 1 ? "wallpaper pack" : "wallpaper packs";
+        filterStatus.textContent = `Showing ${visibleCount} ${noun}${tag ? ` tagged ${tag}` : ""}.`;
+      }
+    });
+  });
+
+  filters?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && extraFilters?.open) {
+      extraFilters.open = false;
+      extraTrigger?.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (extraFilters?.open && event.target instanceof Node && !extraFilters.contains(event.target)) {
+      extraFilters.open = false;
+    }
+  });
+</script>
