@@ -1,5 +1,48 @@
 [
   {
+    "id": "pack-20261217-055109",
+    "created_at": "2026-12-17T05:51:29.518821",
+    "theme_zh": "磁带落日海岸",
+    "title_en": "Amber Cassette Coast",
+    "description_en": "A warm analog coastal series blending 1970s synth forms with Kodak Portra film grain, soft halation, and retro horizon light. Nine quiet compositions for a nostalgic, cinematic display.",
+    "tags": [
+      "analog",
+      "35mm",
+      "kodakportra",
+      "retrocoastal",
+      "synthwave",
+      "ios18"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_preview_09.jpg"
+    ],
+    "zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_Pack.zip",
+    "preview_zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_Preview_Pack.zip",
+    "raw_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-055109/pack-20261217-055109_4K_09.jpg"
+    ]
+  },
+  {
     "id": "pack-20261217-035729",
     "created_at": "2026-12-17T03:57:48.354361",
     "theme_zh": "墨曜鎏金圣所",
