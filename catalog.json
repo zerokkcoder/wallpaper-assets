@@ -1,5 +1,48 @@
 [
   {
+    "id": "pack-20261217-181806",
+    "created_at": "2026-12-17T18:18:26.744546",
+    "theme_zh": "星盐暮光台",
+    "title_en": "Salt Moon Meridian",
+    "description_en": "A minimalist sci-fi collection where a colossal crescent planet rises above crystalline salt flats and concentric observatory rings, bathed in pastel twilight gradients. Nine quiet compositions balance brushed-metal geometry, mineral textures, and soft atmospheric light.",
+    "tags": [
+      "minimalist",
+      "sci-fi",
+      "pastel",
+      "oled",
+      "4k",
+      "horizon"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_preview_09.jpg"
+    ],
+    "zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_Pack.zip",
+    "preview_zip_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_Preview_Pack.zip",
+    "raw_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261217-181806/pack-20261217-181806_4K_09.jpg"
+    ]
+  },
+  {
     "id": "pack-20261217-170933",
     "created_at": "2026-12-17T17:10:03.960252",
     "theme_zh": "荧光孢种圣所",
