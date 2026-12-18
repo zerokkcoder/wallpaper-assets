@@ -4,7 +4,7 @@ import { getBuyUrl, loadCatalog } from "../lib/catalog";
 import { getPackPrice } from "../lib/store";
 
 const packs = loadCatalog()
-  .filter((pack) => getBuyUrl(pack) !== undefined)
+  .filter((pack) => pack.dodo_environment === "live_mode" && getBuyUrl(pack) !== undefined)
   .map((pack) => ({
     ...pack,
     tags: [...new Set(pack.tags.map((tag) => tag.trim()))],
