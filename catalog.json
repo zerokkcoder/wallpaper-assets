@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261218-134601",
+    "created_at": "2026-12-18T13:08:18Z",
+    "theme_zh": "粉垩折面",
+    "title_en": "Chalk Fold Studies",
+    "description_en": "A sculptural still-life series of folded matte chalk slabs with blush interiors and brushed nickel edges, staged under smooth tonal shading. The nine compositions vary pose, shadow depth and framing, offering calm lock-screen and desktop options.",
+    "tags": [
+      "folded ceramic sculpture",
+      "matte chalk still life",
+      "blush nickel 3d material",
+      "minimal sculptural wallpaper",
+      "smooth tonal studio light",
+      "dark graphite digital art"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-134601/pack-20261218-134601_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuM6nKh6F8k3LLn3mZTy",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261218-130758",
     "created_at": "2026-12-18T10:52:37Z",
     "theme_zh": "悬露透镜渊",
