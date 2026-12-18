@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261218-105218",
+    "created_at": "2026-12-18T10:46:03Z",
+    "theme_zh": "苔痕雾龛",
+    "title_en": "Moss Veil Stone Court",
+    "description_en": "A quiet wabi-sabi series where weathered stone, velvet moss and drifting mountain mist dissolve into muted earth tones. Nine vertical compositions form a calm, sculptural visual ritual for a serene display.",
+    "tags": [
+      "wabi-sabi",
+      "moss",
+      "weathered-stone",
+      "mist",
+      "earth-tones",
+      "4k"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-105218/pack-20261218-105218_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuLZkLnlehn5XsaQfuM6",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261218-103327",
     "created_at": "2026-12-18T09:57:34Z",
     "theme_zh": "雾廊悬钟",
