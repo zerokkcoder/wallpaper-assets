@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261218-130758",
+    "created_at": "2026-12-18T10:52:37Z",
+    "theme_zh": "悬露透镜渊",
+    "title_en": "Suspended Lens Hollow",
+    "description_en": "Ray-traced liquid glass droplets form a suspended lens hollow, splitting black studio darkness into cyan, violet, and silver caustics. The nine compositions move from a single quiet droplet to an overhead canopy, giving distinct lock-screen, home-screen, and wallpaper options.",
+    "tags": [
+      "liquid glass droplets",
+      "optical refraction wallpaper",
+      "ray traced caustics",
+      "dark cyan violet abstract",
+      "minimal glass lens art",
+      "phone wallpaper pack"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-130758/pack-20261218-130758_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuLzYZ9dsLaesyAEczUE",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261218-105218",
     "created_at": "2026-12-18T10:46:03Z",
     "theme_zh": "苔痕雾龛",
