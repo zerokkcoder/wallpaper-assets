@@ -55,3 +55,9 @@ The support email lives in `src/lib/store.ts`. Keep the three policy pages acces
 - Privacy Policy at `/privacy/`
 - Terms of Service at `/terms/`
 - Refund and Cancellation Policy at `/refunds/`
+
+## Cloudflare Workers deployment
+
+In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output in `site/dist` using `site/wrangler.jsonc`. The Worker name in Cloudflare should match the name in that file.
+
+If build watch paths are restricted, include both `catalog.json` and `site/**` so new products trigger a build.
