@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261218-092927",
+    "created_at": "2026-12-18T08:37:36Z",
+    "theme_zh": "正弦胶片穹",
+    "title_en": "Analog Sine Observatory",
+    "description_en": "A nostalgic 35mm film study of a retro-futurist coastal observatory where oscilloscope waveforms become concrete architecture, bathed in warm Kodak Portra tones and soft lens flare. Nine quiet compositions built from weathered concrete, amber dusk, faded teal water, and gentle analog grain.",
+    "tags": [
+      "analog",
+      "35mm-film",
+      "kodak-portra",
+      "retro-futurism",
+      "coastal-architecture",
+      "aesthetic"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-092927/pack-20261218-092927_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuLJzb0IZ0DHqq7OJOM6",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "test_mode"
+  },
+  {
     "id": "pack-20261217-191237",
     "created_at": "2026-12-17T19:13:02.097676",
     "theme_zh": "朱砂风阶花园",
