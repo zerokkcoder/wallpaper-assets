@@ -1,10 +1,10 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { getBuyUrl, loadCatalog } from "../lib/catalog";
+import { isListedPack, loadCatalog } from "../lib/catalog";
 import { getPackPrice } from "../lib/store";
 
 const packs = loadCatalog()
-  .filter((pack) => pack.dodo_environment === "live_mode" && getBuyUrl(pack) !== undefined)
+  .filter(isListedPack)
   .map((pack) => ({
     ...pack,
     tags: [...new Set(pack.tags.map((tag) => tag.trim()))],

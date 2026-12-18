@@ -28,6 +28,10 @@ export function getBuyUrl(pack: WallpaperPack): string | undefined {
   return `https://${host}/buy/${encodeURIComponent(productId)}?quantity=1`;
 }
 
+export function isListedPack(pack: WallpaperPack): boolean {
+  return pack.dodo_environment === "live_mode" && getBuyUrl(pack) !== undefined;
+}
+
 function getCoverImage(pack: Record<string, unknown>): string {
   for (const url of [pack.cover_en_url, pack.cover_url]) {
     if (typeof url === "string" && url.trim()) {

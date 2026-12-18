@@ -1,21 +1,33 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { getBuyUrl, loadCatalog } from "../../lib/catalog";
+import { getBuyUrl, isListedPack, loadCatalog } from "../../lib/catalog";
 import { getPackPrice, siteName } from "../../lib/store";
 
 export function getStaticPaths() {
-  return loadCatalog().map((pack) => ({
+  const packs = loadCatalog();
+  const listedPacks = packs.filter(isListedPack);
+  const neighbors = new Map(listedPacks.map((pack, index) => [pack.id, {
+    previousPack: index > 0 ? listedPacks.at(index - 1) : undefined,
+    nextPack: listedPacks.at(index + 1),
+  }]));
+
+  return packs.map((pack) => ({
     params: { id: pack.id },
-    props: { pack },
+    props: { pack, ...neighbors.get(pack.id) },
   }));
 }
 
-const { pack } = Astro.props;
+const { pack, previousPack, nextPack } = Astro.props;
 const images = [pack.cover_url, ...pack.preview_urls];
 const buyUrl = getBuyUrl(pack);
 const isTestCheckout = pack.dodo_environment === "test_mode";
 const price = getPackPrice(pack);
 const productUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const shareParams = new URLSearchParams({
+  text: `${pack.title_en} — 4K Phone Wallpaper Pack`,
+  url: productUrl ?? Astro.url.href,
+});
+const shareUrl = `https://twitter.com/intent/tweet?${shareParams}`;
 const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
   productUrl && price.amount !== undefined && price.currency
   ? {
@@ -54,6 +66,9 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
       <h1>{pack.title_en}</h1>
       <p class="pack-specs">{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
       <p class="pack-price">{price.label}</p>
+      <a class="pack-share" href={shareUrl} target="_blank" rel="noopener noreferrer">
+        Share on X<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
     </header>
 
     <section class="gallery" aria-label="Wallpaper gallery">
@@ -116,6 +131,23 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
       </div>
     )}
   </article>
+
+  {(previousPack || nextPack) && (
+    <nav class="pack-navigation" aria-label="More wallpaper packs">
+      {previousPack && (
+        <a class="pack-neighbor" href={`/packs/${encodeURIComponent(previousPack.id)}/`} rel="prev">
+          <span><span aria-hidden="true">←</span> Previous pack</span>
+          <strong>{previousPack.title_en}</strong>
+        </a>
+      )}
+      {nextPack && (
+        <a class="pack-neighbor pack-neighbor-next" href={`/packs/${encodeURIComponent(nextPack.id)}/`} rel="next">
+          <span>Next pack <span aria-hidden="true">→</span></span>
+          <strong>{nextPack.title_en}</strong>
+        </a>
+      )}
+    </nav>
+  )}
 </SiteLayout>
 
 <style>
@@ -165,6 +197,60 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
     margin: 0.7rem 0 0;
     font-size: 1.25rem;
     font-weight: 600;
+  }
+
+  .pack-share {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .pack-share:hover,
+  .pack-neighbor:hover {
+    background: var(--mat);
+    color: var(--accent);
+  }
+
+  .pack-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pack-neighbor {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: clamp(0.65rem, 2vw, 1.15rem);
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .pack-neighbor > span {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .pack-neighbor strong {
+    font: 400 clamp(1.15rem, 2.5vw, 1.65rem) / 1.15 var(--serif);
+  }
+
+  .pack-neighbor-next {
+    grid-column: 2;
+    text-align: right;
   }
 
   .pack-information {
