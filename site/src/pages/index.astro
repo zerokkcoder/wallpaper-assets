@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { loadCatalog } from "../lib/catalog";
+import { formatPackPrice } from "../lib/store";
 
 const packs = loadCatalog().map((pack) => ({
   ...pack,
@@ -68,7 +69,10 @@ const pageDescription =
                 <img src={pack.cover_url} alt="" loading={index < 2 ? "eager" : "lazy"} />
               </div>
               <h2>{pack.title_en}</h2>
-              <p>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
+              <p class="pack-card-meta">
+                <span>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</span>
+                <span class="pack-card-price">{formatPackPrice(pack)}</span>
+              </p>
             </a>
           </article>
         ))}
@@ -216,10 +220,21 @@ const pageDescription =
     text-underline-offset: 0.17em;
   }
 
-  .pack-card p {
+  .pack-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.2rem 0.7rem;
     margin: 0.35rem 0 0;
     color: var(--muted);
     font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+  }
+
+  .pack-card-price {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .empty-catalog {

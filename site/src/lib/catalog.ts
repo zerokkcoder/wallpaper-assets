@@ -12,17 +12,20 @@ export interface WallpaperPack {
   count: number;
   cover_url: string;
   preview_urls: string[];
+  dodo_product_id?: string;
+  dodo_environment?: "test_mode" | "live_mode";
+  price_cents?: number;
+  currency?: string;
 }
 
-// 在 Dodo Payments 后台创建对应壁纸合集商品后，按 catalog.json 中的 id 填入结账/商品链接
-export const DODO_PRODUCT_URLS: Record<string, string> = {
-  // "pack-20261216-161643": "https://checkout.dodopayments.com/buy/prod_xxxxxxxxxxxxx",
-};
+export function getBuyUrl(pack: WallpaperPack): string | undefined {
+  const { dodo_product_id: productId, dodo_environment: environment } = pack;
+  if (!productId || !environment) {
+    return undefined;
+  }
 
-export const DODO_FALLBACK_STORE_URL = "https://dodopayments.com";
-
-export function getBuyUrl(packId: string): string {
-  return DODO_PRODUCT_URLS[packId] || DODO_FALLBACK_STORE_URL;
+  const host = environment === "test_mode" ? "test.checkout.dodopayments.com" : "checkout.dodopayments.com";
+  return `https://${host}/buy/${encodeURIComponent(productId)}?quantity=1`;
 }
 
 function getCoverImage(pack: Record<string, unknown>): string {
@@ -63,6 +66,13 @@ export function loadCatalog(): WallpaperPack[] {
         return [];
       }
 
+      const productId = typeof item.dodo_product_id === "string" ? item.dodo_product_id.trim() : "";
+      const environment = item.dodo_environment;
+      const priceCents = item.price_cents;
+      const currency = typeof item.currency === "string" ? item.currency.trim().toUpperCase() : "";
+      const hasPrice = typeof priceCents === "number" && Number.isSafeInteger(priceCents) &&
+        priceCents >= 0 && /^[A-Z]{3}$/.test(currency);
+
       return [{
         id: String(item.id).trim(),
         created_at: typeof item.created_at === "string" ? item.created_at : undefined,
@@ -85,6 +95,10 @@ export function loadCatalog(): WallpaperPack[] {
         preview_urls: Array.isArray(item.preview_urls)
           ? item.preview_urls.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
           : [],
+        dodo_product_id: /^pdt_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
+        dodo_environment: environment === "test_mode" || environment === "live_mode" ? environment : undefined,
+        price_cents: hasPrice ? priceCents : undefined,
+        currency: hasPrice ? currency : undefined,
       }];
     });
   } catch {

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
-import { loadCatalog } from "../../lib/catalog";
+import { getBuyUrl, loadCatalog } from "../../lib/catalog";
+import { formatPackPrice } from "../../lib/store";
 
 export function getStaticPaths() {
   return loadCatalog().map((pack) => ({
@@ -11,6 +12,8 @@ export function getStaticPaths() {
 
 const { pack } = Astro.props;
 const images = [pack.cover_url, ...pack.preview_urls];
+const buyUrl = getBuyUrl(pack);
+const isTestCheckout = pack.dodo_environment === "test_mode";
 ---
 
 <SiteLayout title={`${pack.title_en} — 4K Phone Wallpaper Pack`} description={pack.description_en} cover={pack.cover_url}>
@@ -23,6 +26,7 @@ const images = [pack.cover_url, ...pack.preview_urls];
     <header class="pack-heading">
       <h1>{pack.title_en}</h1>
       <p class="pack-specs">{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
+      <p class="pack-price">{formatPackPrice(pack)}</p>
     </header>
 
     <section class="gallery" aria-label="Wallpaper gallery">
@@ -55,7 +59,19 @@ const images = [pack.cover_url, ...pack.preview_urls];
       )}
     </section>
 
-    {pack.description_en && <p class="pack-description">{pack.description_en}</p>}
+    {(pack.description_en || buyUrl) && (
+      <div class="pack-information">
+        {pack.description_en && <p class="pack-description">{pack.description_en}</p>}
+        {buyUrl && (
+          <div class="pack-purchase">
+            <a class="buy-pack" href={buyUrl}>
+              {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
+            </a>
+            <p>{isTestCheckout ? "Simulated payment in Dodo Payments Test Mode." : "One-time payment and ZIP delivery by Dodo Payments."}</p>
+          </div>
+        )}
+      </div>
+    )}
   </article>
 </SiteLayout>
 
@@ -102,15 +118,50 @@ const images = [pack.cover_url, ...pack.preview_urls];
     font-size: 0.86rem;
   }
 
-  .pack-description {
+  .pack-price {
+    margin: 0.7rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .pack-information {
     grid-area: description;
     max-width: 51ch;
-    margin: 0;
     padding-top: 1rem;
     border-top: 1px solid var(--line);
+  }
+
+  .pack-description {
+    margin: 0;
     color: var(--muted);
     font-size: clamp(1rem, 1.4vw, 1.12rem);
     line-height: 1.7;
+  }
+
+  .pack-description + .pack-purchase {
+    margin-top: 1.25rem;
+  }
+
+  .buy-pack {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    border-radius: 0.35rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .buy-pack:hover {
+    background: var(--accent);
+  }
+
+  .pack-purchase p {
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
   }
 
   .gallery {

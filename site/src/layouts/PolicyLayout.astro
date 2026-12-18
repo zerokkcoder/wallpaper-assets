@@ -1,0 +1,46 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<SiteLayout title={title} description={description}>
+  <article class="policy">
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</SiteLayout>
+
+<style>
+  .policy {
+    max-width: 46rem;
+    padding-block: clamp(2rem, 6vw, 4.5rem) 4rem;
+  }
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    line-height: 1;
+  }
+
+  .policy :global(h2) {
+    margin: 2rem 0 0.45rem;
+    font-size: 1.9rem;
+    line-height: 1.15;
+  }
+
+  .policy :global(p) {
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+  }
+
+  .policy :global(a) {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
+  }
+</style>

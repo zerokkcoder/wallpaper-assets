@@ -41,3 +41,17 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Wallpaper packs and Dodo checkout
+
+The site builds from the parent repository's public `catalog.json`. Keep pack details, tags, specs, covers and individual previews in each record. Use `cover_en_url` for the English cover when available. Keep original image URLs and ZIP URLs out of the public catalog.
+
+For purchasable packs, set `dodo_product_id` to the Dodo product ID and `dodo_environment` to `live_mode` or `test_mode`. Both are required for the detail-page checkout link. The site shows a distinct test checkout label for test products.
+
+The publisher writes Dodo's confirmed price to the same record. `price_cents` is an integer in the currency's smallest unit and `currency` is its ISO 4217 code. For example, `299` with `USD` displays as US$2.99. Older records with a Dodo ID and no confirmed price show “Price at checkout”.
+
+The support email lives in `src/lib/store.ts`. Keep the three policy pages accessible on the approved HTTPS domain and enter their URLs in the Dodo dashboard.
+
+- Privacy Policy at `/privacy/`
+- Terms of Service at `/terms/`
+- Refund and Cancellation Policy at `/refunds/`

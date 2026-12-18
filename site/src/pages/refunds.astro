@@ -1,0 +1,16 @@
+---
+import PolicyLayout from "../layouts/PolicyLayout.astro";
+import { siteName, supportContact } from "../lib/store";
+---
+
+<PolicyLayout title="Refund and Cancellation Policy" description={`${siteName}'s final-sale policy for digital downloads and how to get order support.`}>
+  <h2>Final sale</h2>
+  <p>Wallpaper packs are one-time digital purchases. You can leave checkout at any time before submitting payment. Once payment is complete, the sale is final. {siteName} does not offer discretionary refunds for digital purchases, including changes of mind. Your rights under applicable consumer law still apply.</p>
+
+  <h2>Download and billing support</h2>
+  <p>If you cannot download your purchase or received a damaged archive or the wrong pack, contact us so we can help you access the correct files. If you think you were charged twice, contact us or the payment support listed on your receipt so the charge can be investigated.</p>
+
+  <h2>How to request help</h2>
+  <p>Use the support option on your Dodo Payments receipt and include your order ID, the email used to buy the pack, and a short description of the problem. Keep full card numbers and security codes out of your request.</p>
+  <p>You can also contact {siteName} directly. <a href={supportContact.href}>{supportContact.label}</a></p>
+</PolicyLayout>

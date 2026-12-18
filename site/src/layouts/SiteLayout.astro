@@ -1,4 +1,6 @@
 ---
+import { siteName, supportContact } from "../lib/store";
+
 interface Props {
   title: string;
   description: string;
@@ -6,7 +8,6 @@ interface Props {
 }
 
 const { title, description, cover } = Astro.props;
-const siteName = "Wallpaper Folio";
 const documentTitle = `${title} | ${siteName}`;
 ---
 
@@ -40,6 +41,14 @@ const documentTitle = `${title} | ${siteName}`;
     <main class="site-width">
       <slot />
     </main>
+    <footer class="site-footer">
+      <nav class="site-width" aria-label="Store policies">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/refunds/">Refund and Cancellation Policy</a>
+        <a href={supportContact.href}>Contact</a>
+      </nav>
+    </footer>
   </body>
 </html>
 
@@ -76,6 +85,27 @@ const documentTitle = `${title} | ${siteName}`;
   .site-header {
     padding-block: 0.9rem;
     border-bottom: 1px solid var(--line);
+  }
+
+  .site-footer {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .site-footer a {
+    color: var(--muted);
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer a:hover {
+    color: var(--accent);
   }
 
   .wordmark {
