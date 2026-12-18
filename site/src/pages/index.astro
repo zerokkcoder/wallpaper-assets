@@ -1,12 +1,14 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { loadCatalog } from "../lib/catalog";
-import { formatPackPrice } from "../lib/store";
+import { getBuyUrl, loadCatalog } from "../lib/catalog";
+import { getPackPrice } from "../lib/store";
 
-const packs = loadCatalog().map((pack) => ({
-  ...pack,
-  tags: [...new Set(pack.tags.map((tag) => tag.trim()))],
-}));
+const packs = loadCatalog()
+  .filter((pack) => getBuyUrl(pack) !== undefined)
+  .map((pack) => ({
+    ...pack,
+    tags: [...new Set(pack.tags.map((tag) => tag.trim()))],
+  }));
 const tagCounts = new Map<string, number>();
 for (const { tags } of packs) {
   for (const tag of tags) {
@@ -71,7 +73,7 @@ const pageDescription =
               <h2>{pack.title_en}</h2>
               <p class="pack-card-meta">
                 <span>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</span>
-                <span class="pack-card-price">{formatPackPrice(pack)}</span>
+                <span class="pack-card-price">{getPackPrice(pack).label}</span>
               </p>
             </a>
           </article>

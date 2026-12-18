@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getBuyUrl, loadCatalog } from "../../lib/catalog";
-import { formatPackPrice } from "../../lib/store";
+import { getPackPrice, siteName } from "../../lib/store";
 
 export function getStaticPaths() {
   return loadCatalog().map((pack) => ({
@@ -14,9 +14,36 @@ const { pack } = Astro.props;
 const images = [pack.cover_url, ...pack.preview_urls];
 const buyUrl = getBuyUrl(pack);
 const isTestCheckout = pack.dodo_environment === "test_mode";
+const price = getPackPrice(pack);
+const productUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
+  productUrl && price.amount !== undefined && price.currency
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: pack.title_en,
+      description: pack.description_en || undefined,
+      image: images,
+      sku: pack.id,
+      brand: { "@type": "Brand", name: siteName },
+      offers: {
+        "@type": "Offer",
+        url: productUrl,
+        price: price.amount,
+        priceCurrency: price.currency,
+        availability: "https://schema.org/InStock",
+      },
+    }
+  : undefined;
 ---
 
-<SiteLayout title={`${pack.title_en} — 4K Phone Wallpaper Pack`} description={pack.description_en} cover={pack.cover_url}>
+<SiteLayout
+  title={`${pack.title_en} — 4K Phone Wallpaper Pack`}
+  description={pack.description_en}
+  cover={pack.cover_url}
+  noindex={isTestCheckout}
+  structuredData={structuredData}
+>
   <a class="pack-back" href="/">
     <span aria-hidden="true">←</span>
     Back to all wallpapers
@@ -26,7 +53,7 @@ const isTestCheckout = pack.dodo_environment === "test_mode";
     <header class="pack-heading">
       <h1>{pack.title_en}</h1>
       <p class="pack-specs">{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
-      <p class="pack-price">{formatPackPrice(pack)}</p>
+      <p class="pack-price">{price.label}</p>
     </header>
 
     <section class="gallery" aria-label="Wallpaper gallery">
@@ -64,10 +91,26 @@ const isTestCheckout = pack.dodo_environment === "test_mode";
         {pack.description_en && <p class="pack-description">{pack.description_en}</p>}
         {buyUrl && (
           <div class="pack-purchase">
+            <dl class="purchase-details">
+              <div>
+                <dt>Format</dt>
+                <dd>Full-resolution JPGs in one ZIP</dd>
+              </div>
+              <div>
+                <dt>License</dt>
+                <dd><a href="/terms/">Personal use</a></dd>
+              </div>
+              {!isTestCheckout && (
+                <div>
+                  <dt>Delivery</dt>
+                  <dd>After a one-time payment, via email and the Dodo Payments Customer Portal.</dd>
+                </div>
+              )}
+            </dl>
             <a class="buy-pack" href={buyUrl}>
               {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
             </a>
-            <p>{isTestCheckout ? "Simulated payment in Dodo Payments Test Mode." : "One-time payment and ZIP delivery by Dodo Payments."}</p>
+            {isTestCheckout && <p>Simulated payment in Dodo Payments Test Mode.</p>}
           </div>
         )}
       </div>
@@ -140,6 +183,32 @@ const isTestCheckout = pack.dodo_environment === "test_mode";
 
   .pack-description + .pack-purchase {
     margin-top: 1.25rem;
+  }
+
+  .purchase-details {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+  }
+
+  .purchase-details div {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .purchase-details dt {
+    font-weight: 600;
+  }
+
+  .purchase-details dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .purchase-details a {
+    color: var(--accent);
   }
 
   .buy-pack {

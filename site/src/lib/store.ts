@@ -2,10 +2,10 @@ import type { WallpaperPack } from "./catalog";
 
 export const siteName = "wallpapercat";
 
-export function formatPackPrice(pack: WallpaperPack): string {
+export function getPackPrice(pack: WallpaperPack): { label: string; amount?: number; currency?: string } {
   const { price_cents: priceCents, currency } = pack;
   if (priceCents === undefined || !currency) {
-    return pack.dodo_product_id ? "Price at checkout" : "US$2.99";
+    return { label: pack.dodo_product_id ? "Price at checkout" : "US$2.99" };
   }
 
   const formatter = new Intl.NumberFormat("en-US", {
@@ -14,8 +14,9 @@ export function formatPackPrice(pack: WallpaperPack): string {
     currencyDisplay: currency === "USD" ? "symbol" : "code",
   });
   const fractionDigits = formatter.resolvedOptions().maximumFractionDigits ?? 2;
-  const formatted = formatter.format(priceCents / 10 ** fractionDigits);
-  return currency === "USD" ? `US${formatted}` : formatted;
+  const amount = priceCents / 10 ** fractionDigits;
+  const formatted = formatter.format(amount);
+  return { amount, currency, label: currency === "USD" ? `US${formatted}` : formatted };
 }
 
 const supportEmail = "huanggz0315@gmail.com";

@@ -61,3 +61,9 @@ The support email lives in `src/lib/store.ts`. Keep the three policy pages acces
 In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output in `site/dist` using `site/wrangler.jsonc`. The Worker name in Cloudflare should match the name in that file.
 
 If build watch paths are restricted, include both `catalog.json` and `site/**` so new products trigger a build.
+
+## Search Console
+
+After deploying to the production domain in `astro.config.mjs`, verify that `/sitemap.xml` returns 200. The sitemap lists the home page and purchasable live packs. Test pack pages use `noindex`. The build also emits `/robots.txt` with the sitemap URL.
+
+In Google Search Console, verify the `https://wallpaper.starrudder.cc/` URL-prefix property or its enclosing domain property. Open **Sitemaps** and submit `https://wallpaper.starrudder.cc/sitemap.xml`. Use **URL inspection** to check the home page and a live product page.

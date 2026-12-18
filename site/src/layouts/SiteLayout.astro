@@ -5,10 +5,13 @@ interface Props {
   title: string;
   description: string;
   cover?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description, cover } = Astro.props;
+const { title, description, cover, noindex, structuredData } = Astro.props;
 const documentTitle = `${title} | ${siteName}`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -18,11 +21,17 @@ const documentTitle = `${title} | ${siteName}`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={documentTitle} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
     {cover && <meta property="og:image" content={cover} />}
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}></script>
+    )}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
