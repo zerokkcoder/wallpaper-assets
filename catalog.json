@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261218-145533",
+    "created_at": "2026-12-18T14:47:30Z",
+    "theme_zh": "琥珀拱廊秘语",
+    "title_en": "Amber Arcade Nocturne",
+    "description_en": "Nine vertical classical architecture wallpapers share an amber-and-umber palette, alternating light and shadow through Gothic arcades. Quiet upper areas make them suitable as all-ages phone lock screens.",
+    "tags": [
+      "dark academia wallpaper",
+      "gothic architecture phone background",
+      "amber cloister light",
+      "classical stone arcade",
+      "vertical architectural wallpaper",
+      "quiet dark wallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261218-145533/pack-20261218-145533_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuMK0p54MzTexQckjkC4",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261218-144707",
     "created_at": "2026-12-18T13:46:24Z",
     "theme_zh": "极昼粉冰蓝隙",
