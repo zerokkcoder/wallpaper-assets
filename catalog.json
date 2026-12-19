@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261219-124043",
+    "created_at": "2026-12-19T12:15:34Z",
+    "theme_zh": "幽蓝荧光境",
+    "title_en": "Bioluminescent Drift",
+    "description_en": "A nine-frame bioluminescent nature illustration set, sapphire light breathing along moss, fungi and jellyfish in a dusk forest that deepens into canyon darkness. Made as full-bleed vertical phone wallpapers with a calm top area for clocks and icons.",
+    "tags": [
+      "bioluminescent forest wallpaper",
+      "deep sea glow illustration",
+      "sapphire night nature art",
+      "vertical phone wallpaper dark",
+      "glowing moss and jellyfish",
+      "quiet night sky lock screen"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-124043/pack-20261219-124043_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuQKFAbFz58zevWzk1Z6",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261219-121512",
     "created_at": "2026-12-19T06:03:39Z",
     "theme_zh": "斜光入旷野",
