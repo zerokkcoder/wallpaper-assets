@@ -1,5 +1,73 @@
 [
   {
+    "id": "pack-20261219-053822",
+    "created_at": "2026-12-19T04:27:18Z",
+    "theme_zh": "熔金曜石夜",
+    "title_en": "Molten Obsidian",
+    "description_en": "Nine portrait OLED wallpapers of ray-traced obsidian forms lit by a single molten gold rim that cools to blue. The near-black upper area keeps lock-screen clocks readable.",
+    "tags": [
+      "obsidian dark wallpaper",
+      "oled pure black wallpaper",
+      "molten gold rim light",
+      "ray traced abstract",
+      "minimal dark phone wallpaper",
+      "blue gold rim light"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-053822/pack-20261219-053822_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuP1usHZtzfKG5e2wili",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
+    "id": "pack-20261219-042655",
+    "created_at": "2026-12-18T15:04:49Z",
+    "theme_zh": "霓虹长曝雨夜",
+    "title_en": "Cyan Magenta Night Drift",
+    "description_en": "A vertical all-ages phone wallpaper series built from long-exposure night photography in a rain-slick neon city. Cyan and magenta trails, mist-softened reflections, and quiet indigo upper space keep the screen readable.",
+    "tags": [
+      "neon night wallpaper",
+      "long exposure city",
+      "cyan magenta aesthetic",
+      "cyberpunk rain street",
+      "vertical phone background",
+      "indigo mist skyline"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-042655/pack-20261219-042655_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuOoKVe2iDYAGawKcnYI",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261218-145533",
     "created_at": "2026-12-18T14:47:30Z",
     "theme_zh": "琥珀拱廊秘语",
