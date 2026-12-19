@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261219-121512",
+    "created_at": "2026-12-19T06:03:39Z",
+    "theme_zh": "斜光入旷野",
+    "title_en": "Raking Light Wilderness",
+    "description_en": "Nine vertical aerial wilderness stills share one raking-sun palette, from a glowing ridge crest to a top-down river delta. Made as cinematic phone wallpapers with a calm top area for the clock.",
+    "tags": [
+      "aerial wilderness wallpaper",
+      "golden hour ridge",
+      "cinematic landscape phone background",
+      "desert dune aerial",
+      "mountain haze wallpaper",
+      "nature documentary still"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261219-121512/pack-20261219-121512_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuQFOBgsjlpOzzF5fomT",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261219-053822",
     "created_at": "2026-12-19T04:27:18Z",
     "theme_zh": "熔金曜石夜",
