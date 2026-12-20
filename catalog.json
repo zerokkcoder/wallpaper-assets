@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261220-124616",
+    "created_at": "2026-12-20T10:10:04Z",
+    "theme_zh": "粉昼冰脊",
+    "title_en": "Pink Polar Noon",
+    "description_en": "Vertical cinematic stills of a lone ivory gull on a high Arctic sea-ice plain, with rose polar daylight glowing through a translucent ice arch. Designed as eye-catching full-bleed phone wallpapers with quiet upper space for icons.",
+    "tags": [
+      "polar day wallpaper",
+      "pink ice arch",
+      "arctic cinematic still",
+      "ivory gull wallpaper",
+      "rose light snow",
+      "full bleed phone wallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-124616/pack-20261220-124616_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuUlBAzyuT6nAnKEi6q1",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261220-100940",
     "created_at": "2026-12-20T05:31:07Z",
     "theme_zh": "向阳花园的风",
