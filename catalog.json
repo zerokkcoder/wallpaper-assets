@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261220-100940",
+    "created_at": "2026-12-20T05:31:07Z",
+    "theme_zh": "向阳花园的风",
+    "title_en": "Sunward Garden Breeze",
+    "description_en": "Nine vertical impasto oil-painted wallpapers of a sunlit sea-cliff garden, sharing one cadmium-yellow and cobalt-violet palette with thick visible brushwork. Each panel keeps the upper area calm so icons and clocks stay readable on phones.",
+    "tags": [
+      "impasto oil painting wallpaper",
+      "sunlit sea cliff garden",
+      "yellow violet oil texture",
+      "impressionist vertical phone background",
+      "windy floral cliff landscape",
+      "thick brushstroke summer light"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-100940/pack-20261220-100940_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuUHOeKLbVYggC0grN3f",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261220-053046",
     "created_at": "2026-12-19T12:41:04Z",
     "theme_zh": "琥珀潮汐公路",
