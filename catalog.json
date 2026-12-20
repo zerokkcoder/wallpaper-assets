@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261220-053046",
+    "created_at": "2026-12-19T12:41:04Z",
+    "theme_zh": "琥珀潮汐公路",
+    "title_en": "Amber Tide Highway",
+    "description_en": "A vertical full-bleed all-ages wallpaper series following a quiet 1970s coastal highway in faded teal and amber film light. The upper area stays calm for clock and icons while nine views share one salt-hazed travel palette.",
+    "tags": [
+      "retro coastal highway wallpaper",
+      "film grain phone background",
+      "teal amber sunset aesthetic",
+      "vintage road trip wallpaper",
+      "synthwave coast golden hour",
+      "minimal travel phone wallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261220-053046/pack-20261220-053046_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuTQLimbz7sG2xPJBaOK",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261219-124043",
     "created_at": "2026-12-19T12:15:34Z",
     "theme_zh": "幽蓝荧光境",
