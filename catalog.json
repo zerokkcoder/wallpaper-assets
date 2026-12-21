@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261221-155848",
+    "created_at": "2026-12-21T06:05:42Z",
+    "theme_zh": "琥珀鸦栖旧穹",
+    "title_en": "Amber Raven Vault",
+    "description_en": "A vertical romantic-oil-painting wallpaper series set in a ruined Gothic observatory-scriptorium, where amber side light reveals a raven, marble lectern, iron tracery, and ivy. Nine views share one amber, umber, slate, moss, and bone palette for quiet all-ages phone screens.",
+    "tags": [
+      "gothic raven wallpaper",
+      "dark academia phone background",
+      "romantic oil painting wallpaper",
+      "amber light stone vault",
+      "gothic observatory scriptorium",
+      "all ages dark wallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261221-155848/pack-20261221-155848_preview_09.jpg"
+    ],
+    "dodo_product_id": "pdt_0NuZlfxXpbP3AixVpso6D",
+    "price_cents": 299,
+    "currency": "USD",
+    "dodo_environment": "live_mode"
+  },
+  {
     "id": "pack-20261221-060509",
     "created_at": "2026-12-20T12:46:40Z",
     "theme_zh": "黑曜熔金",
