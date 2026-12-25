@@ -74,7 +74,6 @@ const pageDescription =
                 <img src={pack.cover_url} alt="" loading={index < 2 ? "eager" : "lazy"} />
               </div>
               <h2>{pack.title_en}</h2>
-              {pack.waffo_environment === "test" && <span class="pack-test-label">Test mode</span>}
               <p class="pack-card-meta">
                 <span>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</span>
                 <span class="pack-card-price">{getPackPrice(pack).label}</span>
@@ -88,12 +87,6 @@ const pageDescription =
 </SiteLayout>
 
 <style>
-  .pack-test-label {
-    color: var(--accent);
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
   .catalog {
     padding-block: clamp(1.75rem, 4vw, 3.5rem) 4rem;
   }

@@ -43,7 +43,7 @@ import { supportContact } from "../lib/store";
           const link = document.createElement("a");
           link.href = `/api/checkout/waffo/return?${new URLSearchParams({ id: order.checkoutId })}`;
           link.textContent = order.title;
-          item.textContent = `${order.orderId}${order.test ? " · Test mode" : ""}`;
+          item.textContent = order.orderId;
           item.insertBefore(link, item.firstChild);
           list.appendChild(item);
         }

@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site }) => {
     new URL("/", site),
     new URL("/pricing/", site),
     ...loadCatalog()
-      .filter((pack) => pack.waffo_environment === "prod" && isListedPack(pack))
+      .filter(isListedPack)
       .map((pack) => new URL(`/packs/${encodeURIComponent(pack.id)}/`, site)),
   ];
 

@@ -11,7 +11,11 @@ export function getStaticPaths() {
     nextPack: listedPacks.at(index + 1),
   }]));
 
-  return packs.map((pack) => ({
+  const detailPacks = process.env.WAFFO_TEST_PREVIEW === "1"
+    ? packs.filter((pack) => getBuyUrl(pack) !== undefined)
+    : listedPacks;
+
+  return detailPacks.map((pack) => ({
     params: { id: pack.id },
     props: { pack, ...neighbors.get(pack.id) },
   }));

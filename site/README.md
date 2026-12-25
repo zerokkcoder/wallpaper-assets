@@ -46,12 +46,12 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 The site builds from the parent repository's public `catalog.json`. Keep pack details, tags, specs, covers and individual previews in each record. Use `cover_en_url` for the English cover when available. Keep original image URLs and ZIP URLs out of the public catalog.
 
-For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test_mode` or `live_mode`, and `currency` to its ISO 4217 code. Existing `test` and `prod` entries work as well. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage lists both modes and marks test products with **Test mode**. The sitemap lists live products.
+For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test_mode` or `live_mode`, and `currency` to its ISO 4217 code. Existing `test` and `prod` entries work as well. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage, pricing page, sitemap and production pack pages show live products. My orders lists completed live orders from the current browser.
 
 ### Run a test checkout
 
 1. In the Waffo dashboard, open **API & Development** and select **Test Mode**. Use the **Merchant ID** from the API key section and create a test key. In an ignored `site/.dev.vars` file set `WAFFO_MERCHANT_ID` and `WAFFO_PRIVATE_KEY`. Keep the key server-side.
-2. From `site`, run `npm run build`. In a separate terminal run `npx @waffo/pancake-cli login`, approve the browser request and finish login, then run `npx @waffo/pancake-cli env test`.
+2. From `site`, set `WAFFO_TEST_PREVIEW=1` in your local terminal and run `npm run build` to include test-pack detail URLs. Leave this variable unset in production builds. In a separate terminal run `npx @waffo/pancake-cli login`, approve the browser request and finish login, then run `npx @waffo/pancake-cli env test`.
 3. Start the listener with `npx @waffo/pancake-cli listen --store-id STO_xxx --forward-to http://127.0.0.1:8787/api/webhooks/waffo-local --json`. Save the `signingPublicKey` from its protocol-2 ready record as `site/listener-public.pem`. This public key changes each time the listener starts.
 4. In PowerShell from `site`, run:
 

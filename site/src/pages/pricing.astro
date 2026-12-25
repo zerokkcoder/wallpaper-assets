@@ -3,11 +3,9 @@ import PolicyLayout from "../layouts/PolicyLayout.astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
 import { getPackPrice } from "../lib/store";
 
-const entries = loadCatalog().filter(isListedPack)
+const available = loadCatalog().filter(isListedPack)
   .map((pack) => ({ pack, price: getPackPrice(pack) }))
   .filter(({ price }) => price.amount !== undefined);
-const available = entries.filter(({ pack }) => pack.waffo_environment === "prod");
-const test = entries.filter(({ pack }) => pack.waffo_environment === "test");
 ---
 
 <PolicyLayout title="Pricing" description="See the price, billing terms, and files included with wallpapercat’s 4K phone wallpaper packs.">
@@ -31,17 +29,6 @@ const test = entries.filter(({ pack }) => pack.waffo_environment === "test");
     </ul>
   ) : <p>Live purchases are currently unavailable.</p>}
 
-  {test.length > 0 && (
-    <section aria-labelledby="test-prices-title">
-      <h2 id="test-prices-title">Test checkout</h2>
-      <p>These packs use Waffo’s test environment. No money is charged.</p>
-      <ul class="prices">
-        {test.map(({ pack, price }) => (
-          <li><a href={`/packs/${encodeURIComponent(pack.id)}/`}>{pack.title_en}</a><strong>{price.label} simulated</strong></li>
-        ))}
-      </ul>
-    </section>
-  )}
   <p>Waffo Pancake shows the final total, including any applicable tax, before you pay. <a href="/refunds/">Refund and cancellation policy</a></p>
 </PolicyLayout>
 

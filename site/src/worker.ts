@@ -121,11 +121,11 @@ async function listOrders(request: Request, env: Env) {
   if (request.method !== "GET") return reply("Method not allowed", 405);
   const orders = [];
   for await (const order of readBrowserOrders(request, env)) {
+    if (order.environment !== "prod") continue;
     orders.push({
       checkoutId: order.checkoutId,
       orderId: order.orderId,
       title: packs.get(order.packId)?.title_en ?? "4K phone wallpaper pack",
-      test: order.environment === "test",
     });
   }
   return Response.json(orders, { headers: privateHeaders });

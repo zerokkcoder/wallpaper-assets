@@ -24,7 +24,7 @@ export function getBuyUrl(pack: WallpaperPack): string | undefined {
 }
 
 export function isListedPack(pack: WallpaperPack): boolean {
-  return getBuyUrl(pack) !== undefined;
+  return pack.waffo_environment === "prod" && getBuyUrl(pack) !== undefined;
 }
 
 function normalizeWaffoEnvironment(value: unknown): WallpaperPack["waffo_environment"] {
