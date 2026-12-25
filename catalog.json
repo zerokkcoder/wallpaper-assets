@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261225-125208",
+    "created_at": "2026-12-25T07:01:50Z",
+    "theme_zh": "一啄换一勺",
+    "title_en": "One Peck, One Spoonful",
+    "description_en": "Nine vertical gongbi-style wallpapers follow a household sparrow that grows with every peck of rice while the family's bowl shrinks, and the family's spoonful-by-spoonful effort to balance breakfast. Designed for all-ages lock screens and home screens with calm upper space and varied compositions.",
+    "tags": [
+      "gongbi illustration wallpaper",
+      "sparrow phone wallpaper",
+      "playful kitchen art",
+      "all ages phone wallpaper",
+      "scale reversal story",
+      "bright chinese painting style"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-125208/pack-20261225-125208_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_7C875FDc22ceKfSoDRaAyt",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Low-horizon kitchen view: a giant house sparrow crouches fully inside, facing a thimble-sized coral-rimmed rice bowl while a child on a step stool offers one spoonful; quiet cream wall above.",
+      "Close view of the tiny coral-rimmed bowl on a celadon tile; one millet grain rolls along a single curved trail into broad cream emptiness above.",
+      "Diagonal medium shot: the giant sparrow wheels to chase a rolling grain, its tail knocking bamboo steamers while grandmother steadies the tilting stack beneath a quiet cream top.",
+      "Layered wide view as a spoonful of porridge enters the giant beak: the sparrow visibly shrinks one step and the rice bowl swells, family tracking sizes with a knotted cord under a quiet cream upper wall.",
+      "Macro through a round bamboo steamer ring: a porcelain spoon crosses the sparrow's beak and coral bowl rim, every grain finely outlined against quiet cream wall.",
+      "High-horizon courtyard panorama from the tiled floor: the huge sparrow leans fully through the kitchen window while family carries bowls along a millet trail beneath a cream upper band.",
+      "Close reaction on grandmother gripping a long ladle like a shield, eyes fixed toward the sparrow resting fully inside the right side; celadon tile leads upward to quiet cream wall.",
+      "Centered low-contrast tableau: restored sparrow on the windowsill beside a normal rice bowl; large pale cream wall for icons and clear bottom band for dock.",
+      "Overhead radial view of the round breakfast table: family and restored sparrow share porridge around one small central bowl, spoon handles forming spokes beneath a quiet cream top band."
+    ]
+  },
+  {
     "id": "pack-20261225-070057",
     "created_at": "2026-12-25T06:36:35Z",
     "theme_zh": "三点钟，凳子去河边",
