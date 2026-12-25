@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261225-070057",
+    "created_at": "2026-12-25T06:36:35Z",
+    "theme_zh": "三点钟，凳子去河边",
+    "title_en": "At Three, The Stools Go to the River",
+    "description_en": "A nine-print ukiyo-e wallpaper series in which empty wooden stools sprout straw sandals and march to the river at the three-o'clock bell; flat vermilion, indigo, and straw colors keep the absurd town bright and all-ages. Each vertical image leaves quiet cream space for lock-screen clocks or home-screen icons.",
+    "tags": [
+      "ukiyo-e wallpaper",
+      "whimsical stool print",
+      "flat color illustration",
+      "all-ages phone wallpaper",
+      "riverside town art",
+      "absurd everyday scene"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-070057/pack-20261225-070057_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_63kysoLjQI2GefIh7O4mUT",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Diagonal close view: shopkeeper pins a red cushion on a sprouting sandal-clad stool as three empty stools tip toward street; quiet cream sky above.",
+      "Wide negative-space view: one tiny sandaled stool strides across an immense cream sky above low red awnings, three wet footprints behind.",
+      "Layered interior view: returning stools stamp wet footprints across tatami while a cream cat refuses the floor, perched on an indigo cushion island near open shopfront.",
+      "Low-horizon wide view under quiet cream sky: brass bell rings twice; cushioned stools freeze upright while bare stools reverse, climbing river steps carrying tiny water bowls.",
+      "Macro view through a round cream shop window: straw sandal laces knot around a stool leg, water beads cling, pale wet footprints trail over tatami below.",
+      "Wide high view: dozens of sandaled stools converge from red-awning lanes onto shallow river steps beneath a brass bell tower, cream roofs framing the rush.",
+      "Edge-led close view: a small child in indigo apron leans backward hugging a cushion, while one sandaled stool shuffles sideways beneath her, cream wall behind.",
+      "Centered abstract emblem: one pale straw sandal tied to a stool leg, washed indigo and straw on cream, generous low-contrast empty space for icons and bottom dock.",
+      "Vertical-axis medium view: townsfolk and returned stools sit together on river steps with tea bowls; dry straw sandals lined below, quiet cream sky above."
+    ]
+  },
+  {
     "id": "pack-20261225-063602",
     "created_at": "2026-12-25T06:29:14Z",
     "theme_zh": "潮轮转灯",
