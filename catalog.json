@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261225-063602",
+    "created_at": "2026-12-25T06:29:14Z",
+    "theme_zh": "潮轮转灯",
+    "title_en": "The Tide Wheel Turns the Lanterns",
+    "description_en": "A vertical fantasy wallpaper series where luminous tide-lanterns ride the flooded paddles of an abandoned basalt-cave tide mill toward open water. Quiet dark areas at the top and bottom keep lock-screen clocks and home-screen icons readable.",
+    "tags": [
+      "fantasy phone wallpaper",
+      "luminous tide lanterns",
+      "tide mill sea cave",
+      "violet dusk ocean",
+      "dark vertical wallpaper",
+      "coral turquoise glow"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-063602/pack-20261225-063602_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_3Dx1KwRw5vJnhcKu2Ra722",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Low-angle view of a colossal tide-mill wheel inside a basalt cave; lantern shoal threads flooded paddles along a rising spiral; broad quiet cavern roof above.",
+      "Distant single tide-lantern floating in vast black shallows, tiny turquoise core below an empty cave wall; wide negative space above for lock-screen time.",
+      "Close side view through foreground wheel spokes; lantern cores glow in receding layers behind wet basalt ribs, pearl filaments crossing shadowed water.",
+      "Shaft of violet dusk from the cave mouth rakes diagonally across flooded wheel paddles, lighting a line of tide-lanterns entering the current.",
+      "Macro of one tide-lantern’s turquoise vein-knot radiating around its coral ember core; a pearl filament arcs into a clear water bead.",
+      "Viewed through the outer sea-cave arch, a giant tide wheel turns in a flooded chamber while tiny lanterns spiral through spokes; dark shallows lead inward.",
+      "Straight-on view of the wet mill axle; coral ember reflections and pearl filaments cascade vertically into black pool, turquoise knots pulsing at intervals.",
+      "Dim tide-lanterns strung across middle distance behind a stone wheel hub, low-contrast cave wall above and dark water below for icons and Dock.",
+      "Wide view from a high cave ledge: lantern shoal spirals up past the wheel rim toward a low open-water horizon, pearl trails curling into quiet violet sky."
+    ]
+  },
+  {
     "id": "pack-20261225-061331",
     "created_at": "2026-12-25T05:58:09Z",
     "theme_zh": "潮汐提灯",
