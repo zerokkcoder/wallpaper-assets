@@ -20,7 +20,7 @@ export function getStaticPaths() {
 const { pack, previousPack, nextPack } = Astro.props;
 const images = [pack.cover_url, ...pack.preview_urls];
 const buyUrl = getBuyUrl(pack);
-const isTestCheckout = pack.dodo_environment === "test_mode";
+const isTestCheckout = pack.waffo_environment === "test";
 const price = getPackPrice(pack);
 const productUrl = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
 const shareParams = new URLSearchParams({
@@ -28,7 +28,7 @@ const shareParams = new URLSearchParams({
   url: productUrl ?? Astro.url.href,
 });
 const shareUrl = `https://twitter.com/intent/tweet?${shareParams}`;
-const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
+const structuredData = buyUrl && pack.waffo_environment === "prod" &&
   productUrl && price.amount !== undefined && price.currency
   ? {
       "@context": "https://schema.org",
@@ -53,7 +53,7 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
   title={`${pack.title_en} — 4K Phone Wallpaper Pack`}
   description={pack.description_en}
   cover={pack.cover_url}
-  noindex={isTestCheckout}
+  noindex={!buyUrl || isTestCheckout}
   structuredData={structuredData}
 >
   <a class="pack-back" href="/">
@@ -118,14 +118,14 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
               {!isTestCheckout && (
                 <div>
                   <dt>Delivery</dt>
-                  <dd>After a one-time payment, via email and the Dodo Payments Customer Portal.</dd>
+                  <dd>Download on the order confirmation page after payment.</dd>
                 </div>
               )}
             </dl>
-            <a class="buy-pack" href={buyUrl}>
-              {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
-            </a>
-            {isTestCheckout && <p>Simulated payment in Dodo Payments Test Mode.</p>}
+            <form method="post" action={buyUrl}>
+              <button class="buy-pack" type="submit">{isTestCheckout ? "Test checkout" : "Buy 4K pack"}</button>
+            </form>
+            {isTestCheckout && <p>Simulated payment in Waffo Pancake Test Mode.</p>}
           </div>
         )}
       </div>
@@ -302,10 +302,13 @@ const structuredData = buyUrl && pack.dodo_environment === "live_mode" &&
     align-items: center;
     min-height: 44px;
     padding: 0.65rem 1rem;
+    border: 0;
     border-radius: 0.35rem;
     background: var(--ink);
     color: var(--paper);
+    font: inherit;
     font-weight: 600;
+    cursor: pointer;
     text-decoration: none;
   }
 

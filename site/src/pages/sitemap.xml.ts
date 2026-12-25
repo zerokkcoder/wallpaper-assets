@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getBuyUrl, loadCatalog } from "../lib/catalog";
+import { isListedPack, loadCatalog } from "../lib/catalog";
 
 export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error("Set the production site URL in astro.config.mjs");
@@ -7,7 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const urls = [
     new URL("/", site),
     ...loadCatalog()
-      .filter((pack) => pack.dodo_environment === "live_mode" && getBuyUrl(pack))
+      .filter(isListedPack)
       .map((pack) => new URL(`/packs/${encodeURIComponent(pack.id)}/`, site)),
   ];
 

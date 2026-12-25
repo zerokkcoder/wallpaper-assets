@@ -42,15 +42,33 @@ All commands are run from the root of the project, from a terminal:
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
 
-## Wallpaper packs and Dodo checkout
+## Wallpaper packs and Waffo checkout
 
 The site builds from the parent repository's public `catalog.json`. Keep pack details, tags, specs, covers and individual previews in each record. Use `cover_en_url` for the English cover when available. Keep original image URLs and ZIP URLs out of the public catalog.
 
-For purchasable packs, set `dodo_product_id` to the Dodo product ID and `dodo_environment` to `live_mode` or `test_mode`. Both are required for the detail-page checkout link. The site shows a distinct test checkout label for test products.
+For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test` or `prod`, and `currency` to its ISO 4217 code. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage and sitemap list production products. A test pack can be opened via its direct detail link.
 
-The publisher writes Dodo's confirmed price to the same record. `price_cents` is an integer in the currency's smallest unit and `currency` is its ISO 4217 code. For example, `299` with `USD` displays as US$2.99. Older records with a Dodo ID and no confirmed price show “Price at checkout”.
+### Run a test checkout
 
-The support email lives in `src/lib/store.ts`. Keep the three policy pages accessible on the approved HTTPS domain and enter their URLs in the Dodo dashboard.
+1. In the Waffo dashboard, open **API & Development** and select **Test Mode**. Use the **Merchant ID** from the API key section and create a test key. In an ignored `site/.dev.vars` file set `WAFFO_MERCHANT_ID` and `WAFFO_PRIVATE_KEY`. Keep the key server-side. The Worker runs in Test mode.
+2. From `site`, run `npm run build`. In a separate terminal run `npx @waffo/pancake-cli login`, approve the browser request and finish login, then run `npx @waffo/pancake-cli env test`.
+3. Start the listener with `npx @waffo/pancake-cli listen --store-id STO_xxx --forward-to http://127.0.0.1:8787/api/webhooks/waffo-local --json`. Save the `signingPublicKey` from its protocol-2 ready record as `site/listener-public.pem`. This public key changes each time the listener starts.
+4. In PowerShell from `site`, run:
+
+   ```powershell
+   $listenerKey = (Get-Content -Raw listener-public.pem).Trim() -replace '\r?\n', '\n'
+   npx wrangler dev --ip 127.0.0.1 --port 8787 --var "LISTENER_PUBLIC_KEY:$listenerKey"
+   ```
+
+5. Open the test pack using the same local origin, click **Test checkout**, and pay with Visa `4576 7500 0000 0110`, any future expiration and any CVC. Confirm the listener reports HTTP 204 and the Worker logs `Waffo order.completed` with the order ID. Refresh the return page if it is still waiting for the webhook.
+
+### Registered webhook and digital downloads
+
+Register `/api/webhooks/waffo` as a Test HTTP webhook in the Waffo dashboard and subscribe to `order.completed`. This route uses the SDK's platform key. The local listener route is enabled only with the listener's public key on the loopback origin. The Worker associates orders with checkout sessions it created and records confirmed orders in a Durable Object before acknowledging the event.
+
+For ZIP delivery, bind a private Cloudflare R2 bucket as `WALLPAPER_DOWNLOADS` and upload each original-only archive under `<pack-id>.zip`. An order confirmed by webhook can download from the return page in the same browser for up to seven days. Keep original ZIPs out of GitHub Release and the public catalog. Going live requires production keys and products, the production webhook environment, and the private R2 bucket.
+
+The support email lives in `src/lib/store.ts`. Keep the three policy pages accessible on the approved HTTPS domain and enter their URLs in the Waffo dashboard.
 
 - Privacy Policy at `/privacy/`
 - Terms of Service at `/terms/`
@@ -58,7 +76,7 @@ The support email lives in `src/lib/store.ts`. Keep the three policy pages acces
 
 ## Cloudflare Workers deployment
 
-In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output in `site/dist` using `site/wrangler.jsonc`. The Worker name in Cloudflare should match the name in that file.
+In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output and deploys the checkout and webhook endpoints using `site/wrangler.jsonc`. Set the two Waffo credential values as Worker secrets. GitHub Pages can serve the gallery HTML but cannot run these endpoints.
 
 If build watch paths are restricted, include both `catalog.json` and `site/**` so new products trigger a build.
 

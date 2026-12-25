@@ -5,7 +5,7 @@ export const siteName = "wallpapercat";
 export function getPackPrice(pack: WallpaperPack): { label: string; amount?: number; currency?: string } {
   const { price_cents: priceCents, currency } = pack;
   if (priceCents === undefined || !currency) {
-    return { label: pack.dodo_product_id ? "Price at checkout" : "US$2.99" };
+    return { label: pack.waffo_product_id ? "Price at checkout" : "Unavailable" };
   }
 
   const formatter = new Intl.NumberFormat("en-US", {

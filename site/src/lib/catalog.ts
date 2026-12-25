@@ -12,24 +12,19 @@ export interface WallpaperPack {
   count: number;
   cover_url: string;
   preview_urls: string[];
-  dodo_product_id?: string;
-  dodo_environment?: "test_mode" | "live_mode";
+  waffo_product_id?: string;
+  waffo_environment?: "test" | "prod";
   price_cents?: number;
   currency?: string;
 }
 
 export function getBuyUrl(pack: WallpaperPack): string | undefined {
-  const { dodo_product_id: productId, dodo_environment: environment } = pack;
-  if (!productId || !environment) {
-    return undefined;
-  }
-
-  const host = environment === "test_mode" ? "test.checkout.dodopayments.com" : "checkout.dodopayments.com";
-  return `https://${host}/buy/${encodeURIComponent(productId)}?quantity=1`;
+  if (!pack.waffo_product_id || !pack.waffo_environment || !pack.currency) return undefined;
+  return `/api/checkout/waffo?pack=${encodeURIComponent(pack.id)}`;
 }
 
 export function isListedPack(pack: WallpaperPack): boolean {
-  return pack.dodo_environment === "live_mode" && getBuyUrl(pack) !== undefined;
+  return pack.waffo_environment === "prod" && getBuyUrl(pack) !== undefined;
 }
 
 function getCoverImage(pack: Record<string, unknown>): string {
@@ -50,62 +45,65 @@ export function loadCatalog(): WallpaperPack[] {
 
   try {
     const raw = fs.readFileSync(catalogPath, "utf-8");
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-
-    return parsed.flatMap((value: unknown): WallpaperPack[] => {
-      if (!value || typeof value !== "object") {
-        return [];
-      }
-
-      const item = value as Record<string, unknown>;
-      if (typeof item.id !== "string" || !item.id.trim()) {
-        return [];
-      }
-
-      const coverUrl = getCoverImage(item);
-      if (!coverUrl) {
-        return [];
-      }
-
-      const productId = typeof item.dodo_product_id === "string" ? item.dodo_product_id.trim() : "";
-      const environment = item.dodo_environment;
-      const priceCents = item.price_cents;
-      const currency = typeof item.currency === "string" ? item.currency.trim().toUpperCase() : "";
-      const hasPrice = typeof priceCents === "number" && Number.isSafeInteger(priceCents) &&
-        priceCents >= 0 && /^[A-Z]{3}$/.test(currency);
-
-      return [{
-        id: String(item.id).trim(),
-        created_at: typeof item.created_at === "string" ? item.created_at : undefined,
-        theme_zh: typeof item.theme_zh === "string" ? item.theme_zh : undefined,
-        title_en:
-          typeof item.title_en === "string" && item.title_en.trim()
-            ? item.title_en.trim()
-            : String(item.id).trim(),
-        description_en:
-          typeof item.description_en === "string" ? item.description_en.trim() : "",
-        tags: Array.isArray(item.tags)
-          ? item.tags.filter((t): t is string => typeof t === "string" && t.trim().length > 0)
-          : [],
-        resolution:
-          typeof item.resolution === "string" && item.resolution.trim()
-            ? item.resolution.trim()
-            : "2160x3840",
-        count: typeof item.count === "number" && item.count > 0 ? item.count : 9,
-        cover_url: coverUrl,
-        preview_urls: Array.isArray(item.preview_urls)
-          ? item.preview_urls.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
-          : [],
-        dodo_product_id: /^pdt_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
-        dodo_environment: environment === "test_mode" || environment === "live_mode" ? environment : undefined,
-        price_cents: hasPrice ? priceCents : undefined,
-        currency: hasPrice ? currency : undefined,
-      }];
-    });
+    return parseCatalog(JSON.parse(raw));
   } catch {
     return [];
   }
+}
+
+export function parseCatalog(parsed: unknown): WallpaperPack[] {
+  if (!Array.isArray(parsed)) {
+    return [];
+  }
+
+  return parsed.flatMap((value: unknown): WallpaperPack[] => {
+    if (!value || typeof value !== "object") {
+      return [];
+    }
+
+    const item = value as Record<string, unknown>;
+    if (typeof item.id !== "string" || !item.id.trim()) {
+      return [];
+    }
+
+    const coverUrl = getCoverImage(item);
+    if (!coverUrl) {
+      return [];
+    }
+
+    const productId = typeof item.waffo_product_id === "string" ? item.waffo_product_id.trim() : "";
+    const environment = item.waffo_environment;
+    const priceCents = item.price_cents;
+    const currency = typeof item.currency === "string" ? item.currency.trim().toUpperCase() : "";
+    const hasPrice = typeof priceCents === "number" && Number.isSafeInteger(priceCents) &&
+      priceCents >= 0 && /^[A-Z]{3}$/.test(currency);
+
+    return [{
+      id: String(item.id).trim(),
+      created_at: typeof item.created_at === "string" ? item.created_at : undefined,
+      theme_zh: typeof item.theme_zh === "string" ? item.theme_zh : undefined,
+      title_en:
+        typeof item.title_en === "string" && item.title_en.trim()
+          ? item.title_en.trim()
+          : String(item.id).trim(),
+      description_en:
+        typeof item.description_en === "string" ? item.description_en.trim() : "",
+      tags: Array.isArray(item.tags)
+        ? item.tags.filter((t): t is string => typeof t === "string" && t.trim().length > 0)
+        : [],
+      resolution:
+        typeof item.resolution === "string" && item.resolution.trim()
+          ? item.resolution.trim()
+          : "2160x3840",
+      count: typeof item.count === "number" && item.count > 0 ? item.count : 9,
+      cover_url: coverUrl,
+      preview_urls: Array.isArray(item.preview_urls)
+        ? item.preview_urls.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
+        : [],
+      waffo_product_id: /^PROD_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
+      waffo_environment: environment === "test" || environment === "prod" ? environment : undefined,
+      price_cents: hasPrice ? priceCents : undefined,
+      currency: hasPrice ? currency : undefined,
+    }];
+  });
 }
