@@ -9,7 +9,6 @@ interface Env {
   WAFFO_PRIVATE_KEY?: string;
   ASSETS: Fetcher;
   ORDERS: DurableObjectNamespace<WaffoOrder>;
-  WALLPAPER_DOWNLOADS?: R2Bucket;
   LISTENER_PUBLIC_KEY?: string;
 }
 
@@ -23,6 +22,8 @@ interface Checkout {
 const environment = "test" as const;
 const checkoutPath = "/api/checkout/waffo";
 const checkoutIdPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const packIdPattern = /^pack-[0-9]{8}-[0-9]{6}$/;
+const releaseDownloads = "https://github.com/zerokkcoder/wallpaper-assets/releases/download";
 const packs = new Map(parseCatalog(catalog).map((pack) => [pack.id, pack]));
 const privateHeaders = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" };
 
@@ -60,6 +61,11 @@ function reply(message: string, status: number) {
   return new Response(message, { status, headers: privateHeaders });
 }
 
+function originalZipUrl(packId: string) {
+  if (!packIdPattern.test(packId)) return undefined;
+  return `${releaseDownloads}/${packId}/${packId}_4K_Pack.zip`;
+}
+
 async function startCheckout(request: Request, url: URL, env: Env) {
   if (request.method !== "POST") return reply("Method not allowed", 405);
   const origin = request.headers.get("Origin");
@@ -69,6 +75,16 @@ async function startCheckout(request: Request, url: URL, env: Env) {
     return reply("Wallpaper pack is unavailable for checkout", 404);
   }
   if (!env.WAFFO_MERCHANT_ID || !env.WAFFO_PRIVATE_KEY) return reply("Checkout is unavailable", 503);
+  const downloadUrl = originalZipUrl(pack.id);
+  if (!downloadUrl) return reply("Wallpaper download is unavailable", 404);
+  try {
+    const asset = await fetch(downloadUrl, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(5000) });
+    if (asset.status === 404 || asset.status === 410) return reply("Wallpaper download is unavailable", 404);
+    if (!asset.ok && asset.status !== 302) return reply("Could not verify the wallpaper download", 503);
+  } catch {
+    return reply("Could not verify the wallpaper download", 503);
+  }
+
   const id = crypto.randomUUID();
   const token = crypto.randomUUID();
   try {
@@ -144,19 +160,16 @@ async function returnFromCheckout(request: Request, url: URL, env: Env) {
     return reply("Waiting for payment confirmation. Refresh this page in a few seconds.", 202);
   }
   if (url.pathname.endsWith("/download")) {
-    const zip = await env.WALLPAPER_DOWNLOADS?.get(`${order.packId}.zip`);
-    if (!zip) return reply("Download is currently unavailable. Contact huanggz0315@gmail.com with your order ID.", 404);
-    return new Response(zip.body, {
-      headers: {
-        ...privateHeaders,
-        "Content-Type": "application/zip",
-        "Content-Disposition": 'attachment; filename="wallpaper-pack.zip"',
-      },
+    const downloadUrl = originalZipUrl(order.packId);
+    if (!downloadUrl) {
+      return reply("Download is currently unavailable. Contact huanggz0315@gmail.com with your order ID.", 404);
+    }
+    return new Response(null, {
+      status: 303,
+      headers: { ...privateHeaders, Location: downloadUrl },
     });
   }
-  const download = env.WALLPAPER_DOWNLOADS
-    ? `<p><a href="${checkoutPath}/download?id=${id}">Download wallpaper pack</a></p>`
-    : "<p>This is a test checkout. No digital file is attached.</p>";
+  const download = `<p><a href="${checkoutPath}/download?id=${id}">Download wallpaper pack</a></p>`;
   return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Payment confirmed</title><main><h1>Payment confirmed</h1><p>Order ${order.orderId}</p>${download}<p><a href="/">Back to wallpapercat</a></p></main></html>`, {
     headers: { ...privateHeaders, "Content-Type": "text/html; charset=UTF-8" },
   });

@@ -66,7 +66,7 @@ For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_
 
 Register `/api/webhooks/waffo` as a Test HTTP webhook in the Waffo dashboard and subscribe to `order.completed`. This route uses the SDK's platform key. The local listener route is enabled only with the listener's public key on the loopback origin. The Worker associates orders with checkout sessions it created and records confirmed orders in a Durable Object before acknowledging the event.
 
-For ZIP delivery, bind a private Cloudflare R2 bucket as `WALLPAPER_DOWNLOADS` and upload each original-only archive under `<pack-id>.zip`. An order confirmed by webhook can download from the return page in the same browser for up to seven days. Keep original ZIPs out of GitHub Release and the public catalog. Going live requires production keys and products, the production webhook environment, and the private R2 bucket.
+The publisher uploads the original-only `<pack-id>_4K_Pack.zip` to the GitHub Release tagged `<pack-id>` in `zerokkcoder/wallpaper-assets`. The Worker checks that the ZIP is available before starting checkout. Leave the asset on the Release while the pack is for sale and keep the original ZIP URL out of the public catalog. For up to seven days, the browser that placed an order can use the return page to open the GitHub download after the webhook confirms payment. Anyone with access to the public Release or its asset link can also download the archive directly from GitHub. Going live requires production keys and products and a production webhook.
 
 The support email lives in `src/lib/store.ts`. Keep the three policy pages accessible on the approved HTTPS domain and enter their URLs in the Waffo dashboard.
 
