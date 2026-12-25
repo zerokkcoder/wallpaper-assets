@@ -1,0 +1,73 @@
+---
+import PolicyLayout from "../layouts/PolicyLayout.astro";
+import { isListedPack, loadCatalog } from "../lib/catalog";
+import { getPackPrice } from "../lib/store";
+
+const entries = loadCatalog().filter(isListedPack)
+  .map((pack) => ({ pack, price: getPackPrice(pack) }))
+  .filter(({ price }) => price.amount !== undefined);
+const available = entries.filter(({ pack }) => pack.waffo_environment === "prod");
+const test = entries.filter(({ pack }) => pack.waffo_environment === "test");
+---
+
+<PolicyLayout title="Pricing" description="See the price, billing terms, and files included with wallpapercat’s 4K phone wallpaper packs.">
+  <section class="offer" aria-labelledby="offer-title">
+    <h2 id="offer-title">4K phone wallpaper pack</h2>
+    {available.length === 0 && <p class="price">US$2.99 <span>standard price per pack</span></p>}
+    <dl>
+      <div><dt>Billing</dt><dd>One-time payment per pack. No subscription or automatic renewal.</dd></div>
+      <div><dt>Included</dt><dd>Nine 4K portrait JPG wallpapers (2160 × 3840) in one ZIP.</dd></div>
+      <div><dt>License</dt><dd>Personal use on your own devices.</dd></div>
+      <div><dt>Delivery</dt><dd>Download from the order page after payment. Keep your ZIP as a backup.</dd></div>
+    </dl>
+  </section>
+
+  <h2>Available packs</h2>
+  {available.length ? (
+    <ul class="prices">
+      {available.map(({ pack, price }) => (
+        <li><a href={`/packs/${encodeURIComponent(pack.id)}/`}>{pack.title_en}</a><strong>{price.label}</strong></li>
+      ))}
+    </ul>
+  ) : <p>Live purchases are currently unavailable.</p>}
+
+  {test.length > 0 && (
+    <section aria-labelledby="test-prices-title">
+      <h2 id="test-prices-title">Test checkout</h2>
+      <p>These packs use Waffo’s test environment. No money is charged.</p>
+      <ul class="prices">
+        {test.map(({ pack, price }) => (
+          <li><a href={`/packs/${encodeURIComponent(pack.id)}/`}>{pack.title_en}</a><strong>{price.label} simulated</strong></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <p>Waffo Pancake shows the final total, including any applicable tax, before you pay. <a href="/refunds/">Refund and cancellation policy</a></p>
+</PolicyLayout>
+
+<style>
+  .offer {
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--mat) 35%, var(--paper));
+  }
+
+  .offer h2 { margin-top: 0; }
+  .offer .price { color: var(--ink); font-size: 1.65rem; font-weight: 600; }
+  .price span { color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+  dl { margin: 0; }
+  dl div, .prices li {
+    display: grid;
+    grid-template-columns: minmax(5rem, 1fr) minmax(0, 3fr);
+    gap: 0.5rem 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+  dl div:last-child { border-bottom: 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  .prices { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+  .prices li { grid-template-columns: minmax(0, 1fr) auto; }
+  .prices strong { text-align: right; }
+</style>

@@ -122,9 +122,17 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
                 </div>
               )}
             </dl>
-            <form method="post" action={buyUrl}>
-              <button class="buy-pack" type="submit">{isTestCheckout ? "Test checkout" : "Buy 4K pack"}</button>
+            <form method="post" action={buyUrl} target="_blank" data-purchase-pack={pack.id}>
+              <button class="buy-pack" type="submit">
+                {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
+                <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+              </button>
             </form>
+            <div id="purchased-pack" hidden>
+              <a class="buy-pack" id="purchased-download">Download wallpaper pack <span aria-hidden="true">↓</span></a>
+              <p role="status">Already purchased · <a id="purchased-order">View order details</a></p>
+              <p>Your order reference is cached in this browser. This shortcut is available for up to seven days and depends on this site’s cookies.</p>
+            </div>
             {isTestCheckout && <p>Simulated payment in Waffo Pancake Test Mode.</p>}
           </div>
         )}
@@ -300,6 +308,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
   .buy-pack {
     display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
     min-height: 44px;
     padding: 0.65rem 1rem;
     border: 0;
@@ -320,6 +329,11 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     margin: 0.45rem 0 0;
     color: var(--muted);
     font-size: 0.85rem;
+  }
+
+  #purchased-order {
+    color: var(--accent);
+    overflow-wrap: anywhere;
   }
 
   .gallery {
@@ -440,6 +454,66 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
 </style>
 
 <script>
+  const checkoutForm = document.querySelector<HTMLFormElement>("form[data-purchase-pack]");
+  const purchasedPack = document.querySelector<HTMLElement>("#purchased-pack");
+  const purchasedDownload = document.querySelector<HTMLAnchorElement>("#purchased-download");
+  const purchasedOrder = document.querySelector<HTMLAnchorElement>("#purchased-order");
+
+  if (checkoutForm && purchasedPack && purchasedDownload && purchasedOrder) {
+    const statusUrl = new URL("/api/checkout/waffo/purchase", location.origin);
+    const packId = checkoutForm.dataset.purchasePack ?? "";
+    const cacheKey = `wallpapercat:order:${packId}`;
+    statusUrl.searchParams.set("pack", packId);
+    let checkingPurchase = false;
+    const updatePurchase = async () => {
+      if (checkingPurchase) return;
+      checkingPurchase = true;
+      try {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) ?? "null");
+          statusUrl.searchParams.delete("checkout");
+          if (typeof cached?.checkoutId === "string") statusUrl.searchParams.set("checkout", cached.checkoutId);
+        } catch {
+          // Cookies can recover purchases even when local storage is unavailable.
+        }
+        const response = await fetch(statusUrl, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+        if (response.status === 204) {
+          purchasedPack.hidden = true;
+          checkoutForm.hidden = false;
+        } else if (response.status === 200) {
+          const purchase: unknown = await response.json();
+          if (!purchase || typeof purchase !== "object" ||
+              !("checkoutId" in purchase) || typeof purchase.checkoutId !== "string" ||
+              !("orderId" in purchase) || typeof purchase.orderId !== "string") return;
+          const { checkoutId, orderId } = purchase;
+          const orderQuery = new URLSearchParams({ id: checkoutId });
+          purchasedDownload.href = `/api/checkout/waffo/download?${orderQuery}`;
+          purchasedOrder.href = `/api/checkout/waffo/return?${orderQuery}`;
+          purchasedOrder.textContent = `View order ${orderId}`;
+          checkoutForm.hidden = true;
+          purchasedPack.hidden = false;
+          try {
+            const reference = JSON.stringify({ checkoutId, orderId });
+            if (localStorage.getItem(cacheKey) !== reference) localStorage.setItem(cacheKey, reference);
+          } catch {
+            // This browser may block local storage.
+          }
+        }
+      } catch {
+        // The checkout endpoint also checks whether this browser already purchased the pack.
+      } finally {
+        checkingPurchase = false;
+      }
+    };
+
+    void updatePurchase();
+    window.addEventListener("focus", updatePurchase);
+    window.addEventListener("pageshow", updatePurchase);
+    window.addEventListener("storage", (event) => {
+      if (event.key === cacheKey) void updatePurchase();
+    });
+  }
+
   const slides = document.querySelector<HTMLUListElement>("#pack-images");
   const controls = document.querySelector<HTMLDivElement>("#gallery-controls");
   const position = controls?.querySelector("output");

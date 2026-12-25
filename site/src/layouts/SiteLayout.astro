@@ -40,11 +40,15 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body>
     <header class="site-header">
-      <div class="site-width">
+      <div class="site-width header-content">
         <a class="wordmark" href="/">
           <img src="/favicon.svg" width="30" height="30" alt="" />
           {siteName}
         </a>
+        <nav aria-label="Store">
+          <a href="/pricing/" aria-current={Astro.url.pathname === "/pricing/" ? "page" : undefined}>Pricing</a>
+          <a href="/orders/" aria-current={Astro.url.pathname === "/orders/" ? "page" : undefined}>My orders</a>
+        </nav>
       </div>
     </header>
     <main class="site-width">
@@ -94,6 +98,34 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   .site-header {
     padding-block: 0.9rem;
     border-bottom: 1px solid var(--line);
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .header-content nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  .header-content nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .header-content nav a:hover,
+  .header-content nav a[aria-current] {
+    color: var(--accent);
   }
 
   .site-footer {

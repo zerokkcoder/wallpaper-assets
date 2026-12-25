@@ -3,6 +3,7 @@ import { DurableObject } from "cloudflare:workers";
 import { WaffoPancake, WaffoPancakeError, verifyWebhook, type WebhookEventData } from "@waffo/pancake-ts";
 import catalog from "../../catalog.json";
 import { parseCatalog } from "./lib/catalog";
+import { renderCheckoutPage } from "./lib/checkout-page";
 
 interface Env {
   WAFFO_MERCHANT_ID?: string;
@@ -21,6 +22,12 @@ interface Checkout {
   environment: "test" | "prod";
 }
 
+interface CompletedOrder {
+  eventId: string;
+  orderId: string;
+  total?: { amount: string; currency: string };
+}
+
 const checkoutPath = "/api/checkout/waffo";
 const checkoutIdPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const packIdPattern = /^pack-[0-9]{8}-[0-9]{6}$/;
@@ -34,7 +41,8 @@ export class WaffoOrder extends DurableObject<Env> {
     await this.ctx.storage.setAlarm(Date.now() + 7 * 86_400_000);
   }
 
-  async complete(eventId: string, orderId: string, currency: string, environment: Checkout["environment"], productId?: string) {
+  async complete(eventId: string, orderId: string, currency: string, environment: Checkout["environment"],
+    productId?: string, chargedAmount?: string) {
     return this.ctx.storage.transaction(async (transaction) => {
       const checkout = await transaction.get<Checkout>("checkout");
       if (!checkout || (checkout.environment ?? "test") !== environment ||
@@ -42,7 +50,8 @@ export class WaffoOrder extends DurableObject<Env> {
         return "unmatched";
       }
       if (await transaction.get("order")) return "duplicate";
-      await transaction.put("order", { eventId, orderId });
+      const total = typeof chargedAmount === "string" ? { amount: chargedAmount, currency } : undefined;
+      await transaction.put<CompletedOrder>("order", { eventId, orderId, total });
       return "received";
     });
   }
@@ -50,8 +59,8 @@ export class WaffoOrder extends DurableObject<Env> {
   async status(token: string) {
     const checkout = await this.ctx.storage.get<Checkout>("checkout");
     if (!checkout || checkout.token !== token) return undefined;
-    const order = await this.ctx.storage.get<{ orderId: string }>("order");
-    return { packId: checkout.packId, orderId: order?.orderId };
+    const order = await this.ctx.storage.get<CompletedOrder>("order");
+    return { packId: checkout.packId, environment: checkout.environment ?? "test", order };
   }
 
   async alarm() {
@@ -68,6 +77,70 @@ function originalZipUrl(packId: string) {
   return `${releaseDownloads}/${packId}/${packId}_4K_Pack.zip`;
 }
 
+function checkoutCookies(request: Request) {
+  const cookies = new Map<string, string>();
+  for (const cookie of request.headers.get("Cookie")?.split(";") ?? []) {
+    const [name, token] = cookie.trim().split("=", 2);
+    if (!name.startsWith("waffo_")) continue;
+    const id = name.slice("waffo_".length);
+    if (checkoutIdPattern.test(id) && checkoutIdPattern.test(token)) cookies.set(id, token);
+  }
+  return cookies;
+}
+
+async function* readBrowserOrders(request: Request, env: Env, preferredId?: string) {
+  const cookies = checkoutCookies(request);
+  const preferredToken = preferredId ? cookies.get(preferredId) : undefined;
+  if (preferredId && preferredToken) cookies.delete(preferredId);
+  const checkouts = [...cookies].reverse();
+  if (preferredId && preferredToken) checkouts.unshift([preferredId, preferredToken]);
+  for (let offset = 0; offset < checkouts.length; offset += 6) {
+    const orders = await Promise.all(checkouts.slice(offset, offset + 6).map(async ([id, token]) => {
+      const checkout = await env.ORDERS.getByName(id).status(token);
+      if (checkout?.order) {
+        return { checkoutId: id, orderId: checkout.order.orderId, packId: checkout.packId,
+          environment: checkout.environment };
+      }
+    }));
+    for (const order of orders) {
+      if (order) yield order;
+    }
+  }
+}
+
+async function findPurchase(request: Request, env: Env, packId: string, environment: Checkout["environment"],
+  preferredId?: string) {
+  for await (const order of readBrowserOrders(request, env, preferredId)) {
+    if (order.packId === packId && order.environment === environment) {
+      return { checkoutId: order.checkoutId, orderId: order.orderId };
+    }
+  }
+}
+
+async function listOrders(request: Request, env: Env) {
+  if (request.method !== "GET") return reply("Method not allowed", 405);
+  const orders = [];
+  for await (const order of readBrowserOrders(request, env)) {
+    orders.push({
+      checkoutId: order.checkoutId,
+      orderId: order.orderId,
+      title: packs.get(order.packId)?.title_en ?? "4K phone wallpaper pack",
+      test: order.environment === "test",
+    });
+  }
+  return Response.json(orders, { headers: privateHeaders });
+}
+
+async function purchaseStatus(request: Request, url: URL, env: Env) {
+  if (request.method !== "GET") return reply("Method not allowed", 405);
+  const pack = packs.get(url.searchParams.get("pack") ?? "");
+  if (!pack?.waffo_environment) return reply("Wallpaper pack not found", 404);
+  const purchase = await findPurchase(request, env, pack.id, pack.waffo_environment, url.searchParams.get("checkout") ?? undefined);
+  return purchase
+    ? Response.json(purchase, { headers: privateHeaders })
+    : new Response(null, { status: 204, headers: privateHeaders });
+}
+
 async function startCheckout(request: Request, url: URL, env: Env) {
   if (request.method !== "POST") return reply("Method not allowed", 405);
   const origin = request.headers.get("Origin");
@@ -77,6 +150,13 @@ async function startCheckout(request: Request, url: URL, env: Env) {
     return reply("Wallpaper pack is unavailable for checkout", 404);
   }
   const environment = pack.waffo_environment;
+  const purchase = await findPurchase(request, env, pack.id, environment);
+  if (purchase) {
+    return new Response(null, {
+      status: 303,
+      headers: { ...privateHeaders, Location: `${checkoutPath}/return?id=${purchase.checkoutId}` },
+    });
+  }
   const privateKey = environment === "prod" ? env.WAFFO_LIVE_PRIVATE_KEY : env.WAFFO_PRIVATE_KEY;
   if (!env.WAFFO_MERCHANT_ID || !privateKey) return reply("Checkout is unavailable", 503);
   const downloadUrl = originalZipUrl(pack.id);
@@ -138,7 +218,7 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
     return reply("Invalid signature", 401);
   }
   if (event.eventType !== "order.completed") return new Response(null, { status: 204 });
-  const { orderMerchantExternalId: id, orderId, currency, orderMetadata } = event.data;
+  const { orderMerchantExternalId: id, orderId, currency, orderMetadata, chargedAmount } = event.data;
   if (typeof id !== "string" || !checkoutIdPattern.test(id)) return new Response(null, { status: 204 });
   if (typeof orderId !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(orderId) ||
       typeof currency !== "string" || typeof event.eventId !== "string" || !event.eventId) {
@@ -146,7 +226,7 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
   }
   // The signed order contains checkout metadata, but no top-level product ID.
   const result = await env.ORDERS.getByName(id)
-    .complete(event.eventId, orderId, currency, event.mode, orderMetadata?.wallpapercatProductId);
+    .complete(event.eventId, orderId, currency, event.mode, orderMetadata?.wallpapercatProductId, chargedAmount);
   if (result === "received") console.info("Waffo order.completed", orderId);
   return new Response(null, { status: 204 });
 }
@@ -155,17 +235,23 @@ async function returnFromCheckout(request: Request, url: URL, env: Env) {
   if (request.method !== "GET") return reply("Method not allowed", 405);
   const id = url.searchParams.get("id") ?? "";
   if (!checkoutIdPattern.test(id)) return reply("Checkout not found", 404);
-  const cookieName = `waffo_${id}=`;
-  const token = request.headers.get("Cookie")?.split(";").map((cookie) => cookie.trim())
-    .find((cookie) => cookie.startsWith(cookieName))?.slice(cookieName.length);
+  const token = checkoutCookies(request).get(id);
   if (!token) return reply("Checkout not found", 404);
-  const order = await env.ORDERS.getByName(id).status(token);
-  if (!order) return reply("Checkout not found", 404);
-  if (!order.orderId) {
-    return reply("Waiting for payment confirmation. Refresh this page in a few seconds.", 202);
+  const checkout = await env.ORDERS.getByName(id).status(token);
+  if (!checkout) return reply("Checkout not found", 404);
+  const { order, packId, environment } = checkout;
+  const isDownload = url.pathname.endsWith("/download");
+  const returnPath = `${checkoutPath}/return?id=${id}`;
+  const htmlHeaders = { ...privateHeaders, "Content-Type": "text/html; charset=UTF-8" };
+  if (!order) {
+    if (isDownload) return reply("Waiting for payment confirmation. Refresh this page in a few seconds.", 202);
+    return new Response(renderCheckoutPage(returnPath), {
+      status: 202,
+      headers: htmlHeaders,
+    });
   }
-  if (url.pathname.endsWith("/download")) {
-    const downloadUrl = originalZipUrl(order.packId);
+  if (isDownload) {
+    const downloadUrl = originalZipUrl(packId);
     if (!downloadUrl) {
       return reply("Download is currently unavailable. Contact huanggz0315@gmail.com with your order ID.", 404);
     }
@@ -174,9 +260,16 @@ async function returnFromCheckout(request: Request, url: URL, env: Env) {
       headers: { ...privateHeaders, Location: downloadUrl },
     });
   }
-  const download = `<p><a href="${checkoutPath}/download?id=${id}">Download wallpaper pack</a></p>`;
-  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Payment confirmed</title><main><h1>Payment confirmed</h1><p>Order ${order.orderId}</p>${download}<p><a href="/">Back to wallpapercat</a></p></main></html>`, {
-    headers: { ...privateHeaders, "Content-Type": "text/html; charset=UTF-8" },
+  return new Response(renderCheckoutPage(returnPath, {
+    orderId: order.orderId,
+    checkoutId: id,
+    packId,
+    total: order.total,
+    environment,
+    pack: packs.get(packId),
+    downloadPath: `${checkoutPath}/download?id=${id}`,
+  }), {
+    headers: htmlHeaders,
   });
 }
 
@@ -184,6 +277,8 @@ export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
     if (url.pathname === checkoutPath) return startCheckout(request, url, env);
+    if (url.pathname === `${checkoutPath}/purchase`) return purchaseStatus(request, url, env);
+    if (url.pathname === `${checkoutPath}/orders`) return listOrders(request, env);
     if (url.pathname === `${checkoutPath}/return` || url.pathname === `${checkoutPath}/download`) {
       return returnFromCheckout(request, url, env);
     }

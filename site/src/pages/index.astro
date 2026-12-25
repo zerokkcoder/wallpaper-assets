@@ -61,7 +61,10 @@ const pageDescription =
     )}
 
     {packs.length === 0 ? (
-      <p class="empty-catalog">No wallpaper packs available yet.</p>
+      <div class="empty-catalog">
+        <p>wallpapercat makes themed 4K phone wallpaper packs for lock screens and home screens. Each pack includes nine full-resolution JPGs for personal use.</p>
+        <p>No wallpaper packs are currently available. <a href="/pricing/">See pricing and what’s included</a>.</p>
+      </div>
     ) : (
       <section id="pack-grid" class="pack-grid" aria-label="Wallpaper packs">
         {packs.map((pack, index) => (

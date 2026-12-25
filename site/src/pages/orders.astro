@@ -1,0 +1,61 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { supportContact } from "../lib/store";
+---
+
+<SiteLayout title="My orders" description="Open wallpaper pack orders from this browser." noindex>
+  <div class="orders">
+    <h1>My orders</h1>
+    <p>Order references are cached in this browser. Order links work for up to seven days using this site’s cookies.</p>
+    <p id="order-status" role="status" hidden></p>
+    <ul id="order-list" aria-label="Completed orders" hidden></ul>
+    <noscript><p>Enable JavaScript to see your orders, or reopen your order confirmation page.</p></noscript>
+    <p>Need help? <a href={supportContact.href}>Contact support</a> with your Waffo order ID.</p>
+  </div>
+</SiteLayout>
+
+<style>
+  .orders { max-width: 42rem; padding-block: clamp(2rem, 6vw, 4.5rem); }
+  h1 { font-size: clamp(2.75rem, 7vw, 5rem); line-height: 1; }
+  p { color: var(--muted); }
+  ul { margin: 1.25rem 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .orders :global(li) { padding-block: 0.85rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .orders :global(li a) { display: block; }
+  .orders :global(a) { color: var(--accent); text-underline-offset: 0.2em; }
+</style>
+
+<script>
+  const status = document.querySelector<HTMLElement>("#order-status");
+  const list = document.querySelector<HTMLUListElement>("#order-list");
+
+  if (status && list) {
+    status.hidden = false;
+    status.textContent = "Checking for orders…";
+    async function loadOrders(status: HTMLElement, list: HTMLUListElement) {
+      try {
+        const response = await fetch("/api/checkout/waffo/orders", { cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (!response.ok) throw new Error("Could not check orders");
+        const orders: unknown = await response.json();
+        if (!Array.isArray(orders)) throw new Error("Unexpected order data");
+        list.replaceChildren();
+        for (const order of orders) {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = `/api/checkout/waffo/return?${new URLSearchParams({ id: order.checkoutId })}`;
+          link.textContent = order.title;
+          item.textContent = `${order.orderId}${order.test ? " · Test mode" : ""}`;
+          item.insertBefore(link, item.firstChild);
+          list.appendChild(item);
+        }
+        list.hidden = list.children.length === 0;
+        status.hidden = !list.hidden;
+        status.textContent = "No completed orders were found in this browser.";
+      } catch {
+        status.hidden = false;
+        status.textContent = "Orders couldn’t be loaded. Refresh this page to try again.";
+      }
+    }
+
+    void loadOrders(status, list);
+  }
+</script>

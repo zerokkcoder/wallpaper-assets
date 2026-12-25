@@ -6,6 +6,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const urls = [
     new URL("/", site),
+    new URL("/pricing/", site),
     ...loadCatalog()
       .filter((pack) => pack.waffo_environment === "prod" && isListedPack(pack))
       .map((pack) => new URL(`/packs/${encodeURIComponent(pack.id)}/`, site)),
