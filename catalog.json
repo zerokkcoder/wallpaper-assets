@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261225-061331",
+    "created_at": "2026-12-25T05:58:09Z",
+    "theme_zh": "潮汐提灯",
+    "title_en": "Tide-Borne Lanterns",
+    "description_en": "A nine-image vertical wallpaper series follows translucent tide-lanterns leaving a hidden sea cave and drifting across black shallows at violet dusk. It is designed for full-screen lock screens with quiet upper space and includes a low-contrast home-screen variant.",
+    "tags": [
+      "bioluminescent ocean wallpaper",
+      "violet dusk tide",
+      "translucent lantern jellyfish",
+      "night sea illustration",
+      "minimal lockscreen background",
+      "all ages fantasy nature"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-061331/pack-20261225-061331_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_5yFyA6a0aYfMFXngfdNVbT",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD"
+  },
+  {
     "id": "pack-20261225-055732",
     "created_at": "2026-12-25T05:46:17Z",
     "theme_zh": "晨光越过门槛",
