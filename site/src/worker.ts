@@ -7,6 +7,7 @@ import { parseCatalog } from "./lib/catalog";
 interface Env {
   WAFFO_MERCHANT_ID?: string;
   WAFFO_PRIVATE_KEY?: string;
+  WAFFO_LIVE_PRIVATE_KEY?: string;
   ASSETS: Fetcher;
   ORDERS: DurableObjectNamespace<WaffoOrder>;
   LISTENER_PUBLIC_KEY?: string;
@@ -17,9 +18,9 @@ interface Checkout {
   packId: string;
   productId: string;
   currency: string;
+  environment: "test" | "prod";
 }
 
-const environment = "test" as const;
 const checkoutPath = "/api/checkout/waffo";
 const checkoutIdPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const packIdPattern = /^pack-[0-9]{8}-[0-9]{6}$/;
@@ -33,10 +34,11 @@ export class WaffoOrder extends DurableObject<Env> {
     await this.ctx.storage.setAlarm(Date.now() + 7 * 86_400_000);
   }
 
-  async complete(eventId: string, orderId: string, currency: string, productId?: string) {
+  async complete(eventId: string, orderId: string, currency: string, environment: Checkout["environment"], productId?: string) {
     return this.ctx.storage.transaction(async (transaction) => {
       const checkout = await transaction.get<Checkout>("checkout");
-      if (!checkout || checkout.currency !== currency || (productId && checkout.productId !== productId)) {
+      if (!checkout || (checkout.environment ?? "test") !== environment ||
+          checkout.currency !== currency || (productId && checkout.productId !== productId)) {
         return "unmatched";
       }
       if (await transaction.get("order")) return "duplicate";
@@ -71,10 +73,12 @@ async function startCheckout(request: Request, url: URL, env: Env) {
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return reply("Invalid origin", 403);
   const pack = packs.get(url.searchParams.get("pack") ?? "");
-  if (pack?.waffo_environment !== environment || !pack.waffo_product_id || !pack.currency) {
+  if (!pack?.waffo_environment || !pack.waffo_product_id || !pack.currency) {
     return reply("Wallpaper pack is unavailable for checkout", 404);
   }
-  if (!env.WAFFO_MERCHANT_ID || !env.WAFFO_PRIVATE_KEY) return reply("Checkout is unavailable", 503);
+  const environment = pack.waffo_environment;
+  const privateKey = environment === "prod" ? env.WAFFO_LIVE_PRIVATE_KEY : env.WAFFO_PRIVATE_KEY;
+  if (!env.WAFFO_MERCHANT_ID || !privateKey) return reply("Checkout is unavailable", 503);
   const downloadUrl = originalZipUrl(pack.id);
   if (!downloadUrl) return reply("Wallpaper download is unavailable", 404);
   try {
@@ -90,7 +94,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
   try {
     const client = new WaffoPancake({
       merchantId: env.WAFFO_MERCHANT_ID,
-      privateKey: env.WAFFO_PRIVATE_KEY,
+      privateKey,
     });
     const returnUrl = new URL(`${checkoutPath}/return?id=${id}`, url);
     const session = await client.checkout.anonymous.create({
@@ -103,7 +107,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
     const checkoutUrl = new URL(session.checkoutUrl);
     if (checkoutUrl.protocol !== "https:") throw new Error("Invalid checkout URL");
     await env.ORDERS.getByName(id).start({
-      token, packId: pack.id, productId: pack.waffo_product_id, currency: pack.currency,
+      token, packId: pack.id, productId: pack.waffo_product_id, currency: pack.currency, environment,
     });
     return new Response(null, {
       status: 303,
@@ -125,13 +129,14 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
   if (!signature) return reply("Missing signature", 401);
   let event;
   try {
-    event = verifyWebhook<WebhookEventData>(
-      await request.text(), signature, publicKey ? { publicKey } : { environment },
-    );
+    const body = await request.text();
+    const { mode } = JSON.parse(body);
+    if (mode !== "test" && mode !== "prod") return reply("Wrong environment", 403);
+    if (publicKey && mode !== "test") return reply("Wrong environment", 403);
+    event = verifyWebhook<WebhookEventData>(body, signature, publicKey ? { publicKey } : { environment: mode });
   } catch {
     return reply("Invalid signature", 401);
   }
-  if (event.mode !== environment) return reply("Wrong environment", 403);
   if (event.eventType !== "order.completed") return new Response(null, { status: 204 });
   const { orderMerchantExternalId: id, orderId, currency, orderMetadata } = event.data;
   if (typeof id !== "string" || !checkoutIdPattern.test(id)) return new Response(null, { status: 204 });
@@ -141,7 +146,7 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
   }
   // The signed order contains checkout metadata, but no top-level product ID.
   const result = await env.ORDERS.getByName(id)
-    .complete(event.eventId, orderId, currency, orderMetadata?.wallpapercatProductId);
+    .complete(event.eventId, orderId, currency, event.mode, orderMetadata?.wallpapercatProductId);
   if (result === "received") console.info("Waffo order.completed", orderId);
   return new Response(null, { status: 204 });
 }

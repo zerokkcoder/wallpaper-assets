@@ -46,11 +46,11 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 The site builds from the parent repository's public `catalog.json`. Keep pack details, tags, specs, covers and individual previews in each record. Use `cover_en_url` for the English cover when available. Keep original image URLs and ZIP URLs out of the public catalog.
 
-For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test` or `prod`, and `currency` to its ISO 4217 code. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage and sitemap list production products. A test pack can be opened via its direct detail link.
+For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test_mode` or `live_mode`, and `currency` to its ISO 4217 code. Existing `test` and `prod` entries work as well. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage lists both modes and marks test products with **Test mode**. The sitemap lists live products.
 
 ### Run a test checkout
 
-1. In the Waffo dashboard, open **API & Development** and select **Test Mode**. Use the **Merchant ID** from the API key section and create a test key. In an ignored `site/.dev.vars` file set `WAFFO_MERCHANT_ID` and `WAFFO_PRIVATE_KEY`. Keep the key server-side. The Worker runs in Test mode.
+1. In the Waffo dashboard, open **API & Development** and select **Test Mode**. Use the **Merchant ID** from the API key section and create a test key. In an ignored `site/.dev.vars` file set `WAFFO_MERCHANT_ID` and `WAFFO_PRIVATE_KEY`. Keep the key server-side.
 2. From `site`, run `npm run build`. In a separate terminal run `npx @waffo/pancake-cli login`, approve the browser request and finish login, then run `npx @waffo/pancake-cli env test`.
 3. Start the listener with `npx @waffo/pancake-cli listen --store-id STO_xxx --forward-to http://127.0.0.1:8787/api/webhooks/waffo-local --json`. Save the `signingPublicKey` from its protocol-2 ready record as `site/listener-public.pem`. This public key changes each time the listener starts.
 4. In PowerShell from `site`, run:
@@ -64,7 +64,7 @@ For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_
 
 ### Registered webhook and digital downloads
 
-Register `/api/webhooks/waffo` as a Test HTTP webhook in the Waffo dashboard and subscribe to `order.completed`. This route uses the SDK's platform key. The local listener route is enabled only with the listener's public key on the loopback origin. The Worker associates orders with checkout sessions it created and records confirmed orders in a Durable Object before acknowledging the event.
+Register `/api/webhooks/waffo` as an HTTP webhook in the Waffo dashboard for each checkout environment you use and subscribe to `order.completed`. This route uses the SDK's matching platform key. The local listener route accepts test events with the listener's public key on the loopback origin. The Worker matches the order to the checkout environment and records confirmed orders in a Durable Object before acknowledging the event.
 
 The publisher uploads the original-only `<pack-id>_4K_Pack.zip` to the GitHub Release tagged `<pack-id>` in `zerokkcoder/wallpaper-assets`. The Worker checks that the ZIP is available before starting checkout. Leave the asset on the Release while the pack is for sale and keep the original ZIP URL out of the public catalog. For up to seven days, the browser that placed an order can use the return page to open the GitHub download after the webhook confirms payment. Anyone with access to the public Release or its asset link can also download the archive directly from GitHub. Going live requires production keys and products and a production webhook.
 
@@ -76,7 +76,7 @@ The support email lives in `src/lib/store.ts`. Keep the three policy pages acces
 
 ## Cloudflare Workers deployment
 
-In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output and deploys the checkout and webhook endpoints using `site/wrangler.jsonc`. Set the two Waffo credential values as Worker secrets. GitHub Pages can serve the gallery HTML but cannot run these endpoints.
+In the Worker's build settings, set the root directory to `site`, the build command to `npm run build`, and the deploy command to `npx wrangler deploy`. Wrangler uploads the static output and deploys the checkout and webhook endpoints using `site/wrangler.jsonc`. Set `WAFFO_MERCHANT_ID` as a Worker secret. Set `WAFFO_PRIVATE_KEY` for test checkouts and `WAFFO_LIVE_PRIVATE_KEY` for live checkouts using the matching Waffo keys. GitHub Pages can serve the gallery HTML but cannot run these endpoints.
 
 If build watch paths are restricted, include both `catalog.json` and `site/**` so new products trigger a build.
 

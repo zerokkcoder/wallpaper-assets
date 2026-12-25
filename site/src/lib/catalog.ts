@@ -24,7 +24,12 @@ export function getBuyUrl(pack: WallpaperPack): string | undefined {
 }
 
 export function isListedPack(pack: WallpaperPack): boolean {
-  return pack.waffo_environment === "prod" && getBuyUrl(pack) !== undefined;
+  return getBuyUrl(pack) !== undefined;
+}
+
+function normalizeWaffoEnvironment(value: unknown): WallpaperPack["waffo_environment"] {
+  if (value === "test_mode" || value === "test") return "test";
+  if (value === "live_mode" || value === "prod") return "prod";
 }
 
 function getCoverImage(pack: Record<string, unknown>): string {
@@ -101,7 +106,7 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
         ? item.preview_urls.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
         : [],
       waffo_product_id: /^PROD_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
-      waffo_environment: environment === "test" || environment === "prod" ? environment : undefined,
+      waffo_environment: normalizeWaffoEnvironment(environment),
       price_cents: hasPrice ? priceCents : undefined,
       currency: hasPrice ? currency : undefined,
     }];
