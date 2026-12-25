@@ -12,6 +12,7 @@ export interface WallpaperPack {
   count: number;
   cover_url: string;
   preview_urls: string[];
+  preview_descriptions?: (string | undefined)[];
   waffo_product_id?: string;
   waffo_environment?: "test" | "prod";
   price_cents?: number;
@@ -82,6 +83,12 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
     const currency = typeof item.currency === "string" ? item.currency.trim().toUpperCase() : "";
     const hasPrice = typeof priceCents === "number" && Number.isSafeInteger(priceCents) &&
       priceCents >= 0 && /^[A-Z]{3}$/.test(currency);
+    const descriptions = Array.isArray(item.preview_descriptions) ? item.preview_descriptions : [];
+    const previews = Array.isArray(item.preview_urls) ? item.preview_urls.flatMap((url, index) => {
+      if (typeof url !== "string" || !url.trim()) return [];
+      const description = descriptions[index];
+      return [{ url: url.trim(), description: typeof description === "string" ? description.trim() || undefined : undefined }];
+    }) : [];
 
     return [{
       id: String(item.id).trim(),
@@ -102,9 +109,8 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
           : "2160x3840",
       count: typeof item.count === "number" && item.count > 0 ? item.count : 9,
       cover_url: coverUrl,
-      preview_urls: Array.isArray(item.preview_urls)
-        ? item.preview_urls.filter((u): u is string => typeof u === "string" && u.trim().length > 0)
-        : [],
+      preview_urls: previews.map(({ url }) => url),
+      preview_descriptions: previews.map(({ description }) => description),
       waffo_product_id: /^PROD_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
       waffo_environment: normalizeWaffoEnvironment(environment),
       price_cents: hasPrice ? priceCents : undefined,

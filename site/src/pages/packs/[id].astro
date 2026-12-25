@@ -84,11 +84,16 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
       >
         {images.map((url, index) => (
           <li class="gallery-slide">
-            <img
-              src={url}
-              alt={index === 0 ? `${pack.title_en} nine-wallpaper cover` : `${pack.title_en} preview ${index}`}
-              loading={index === 0 ? "eager" : "lazy"}
-            />
+            <figure>
+              <img
+                src={url}
+                alt={index === 0 ? `${pack.title_en} wallpaper collection cover` : pack.preview_descriptions?.[index - 1] ?? `${pack.title_en} wallpaper preview ${index}`}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+              {index > 0 && pack.preview_descriptions?.[index - 1] && (
+                <figcaption>{pack.preview_descriptions[index - 1]}</figcaption>
+              )}
+            </figure>
           </li>
         ))}
       </ul>
@@ -111,6 +116,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
         {buyUrl && (
           <div class="pack-purchase">
             <dl class="purchase-details">
+              {!isTestCheckout && <div><dt>Billing</dt><dd>One-time payment per pack.</dd></div>}
               <div>
                 <dt>Format</dt>
                 <dd>Full-resolution JPGs in one ZIP</dd>
@@ -365,6 +371,20 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     scroll-snap-stop: always;
     height: min(120vw, 65svh);
     padding: clamp(0.35rem, 1.15vw, 0.85rem);
+  }
+
+  .gallery-slide figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    margin: 0;
+  }
+
+  .gallery-slide figcaption {
+    padding: 0.35rem 0.5rem 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
   }
 
   .gallery-slide img {
