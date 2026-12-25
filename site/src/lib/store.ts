@@ -1,6 +1,7 @@
 import type { WallpaperPack } from "./catalog";
 
-export const siteName = "wallpapercat";
+export const siteName = "Pocket Fresco";
+export const orderCachePrefix = "pocket-fresco:order:";
 
 export function getPackPrice(pack: WallpaperPack): { label: string; amount?: number; currency?: string } {
   const { price_cents: priceCents, currency } = pack;

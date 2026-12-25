@@ -1,5 +1,5 @@
 import type { WallpaperPack } from "./catalog";
-import { siteName, supportContact } from "./store";
+import { orderCachePrefix, siteName, supportContact } from "./store";
 
 interface Receipt {
   orderId: string;
@@ -98,7 +98,7 @@ export function renderCheckoutPage(refreshPath: string, receipt?: Receipt) {
     <script data-pack="${escapeHtml(receipt.packId)}" data-checkout="${escapeHtml(receipt.checkoutId)}" data-order="${escapeHtml(receipt.orderId)}">
       const { pack, checkout, order } = document.currentScript.dataset;
       try {
-        localStorage.setItem("wallpapercat:order:" + pack, JSON.stringify({ checkoutId: checkout, orderId: order }));
+        localStorage.setItem(${JSON.stringify(orderCachePrefix)} + pack, JSON.stringify({ checkoutId: checkout, orderId: order }));
       } catch {
         // The order can still be found using the checkout cookie.
       }

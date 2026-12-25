@@ -1,4 +1,4 @@
-# English search terms for wallpapercat
+# English search terms for Pocket Fresco
 
 Checked on December 18, 2026. The site offers themed 4K phone wallpaper packs at 2160 × 3840, with lock-screen previews.
 
@@ -22,5 +22,5 @@ Google uses factors including the characters entered, location, and current sear
 
 ## Site naming and metadata
 
-- **wallpapercat** is the site name. Google recommends a unique, concise site name that accurately reflects the site. [Google Search Central site name guidance](https://developers.google.com/search/docs/appearance/site-names)
-- **4K Phone Wallpapers | wallpapercat** is the home page title. “4K phone wallpapers” describes the catalog, and “lock screen” fits the homepage description because users can preview the individual images. Pack titles lead with the collection name and identify it as a 4K phone wallpaper pack. [Google Search Central title link guidance](https://developers.google.com/search/docs/appearance/title-link)
+- **Pocket Fresco** is the site name. Google recommends a unique, concise site name that accurately reflects the site. [Google Search Central site name guidance](https://developers.google.com/search/docs/appearance/site-names)
+- **4K Phone Wallpaper Packs | Pocket Fresco** is the home page title. “4K phone wallpaper packs” describes the catalog, and “lock screen” fits the homepage description because users can preview the individual images. Pack titles lead with the collection name and identify it as a 4K phone wallpaper pack. [Google Search Central title link guidance](https://developers.google.com/search/docs/appearance/title-link)

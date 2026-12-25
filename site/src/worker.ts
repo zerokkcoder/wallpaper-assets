@@ -181,7 +181,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
       productId: pack.waffo_product_id,
       currency: pack.currency,
       orderMerchantExternalId: id,
-      metadata: { wallpapercatProductId: pack.waffo_product_id },
+      metadata: { pocketFrescoProductId: pack.waffo_product_id },
       successUrl: returnUrl.href,
     });
     const checkoutUrl = new URL(session.checkoutUrl);
@@ -225,8 +225,9 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
     return reply("Invalid order event", 400);
   }
   // The signed order contains checkout metadata, but no top-level product ID.
+  const productId = orderMetadata?.pocketFrescoProductId ?? orderMetadata?.wallpapercatProductId;
   const result = await env.ORDERS.getByName(id)
-    .complete(event.eventId, orderId, currency, event.mode, orderMetadata?.wallpapercatProductId, chargedAmount);
+    .complete(event.eventId, orderId, currency, event.mode, productId, chargedAmount);
   if (result === "received") console.info("Waffo order.completed", orderId);
   return new Response(null, { status: 204 });
 }

@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
-import { getPackPrice } from "../lib/store";
+import { getPackPrice, siteName } from "../lib/store";
 
 const packs = loadCatalog()
   .filter(isListedPack)
@@ -23,12 +23,18 @@ const remainingTags = [...tagCounts.keys()]
   .filter((tag) => !popularTags.includes(tag))
   .sort((left, right) => left.localeCompare(right));
 
-const pageTitle = "4K Phone Wallpapers";
+const pageTitle = "4K Phone Wallpaper Packs";
 const pageDescription =
   "Browse themed 4K phone wallpaper packs in 2160 × 3840 and preview each collection for your lock screen.";
+const website = Astro.site && {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: new URL("/", Astro.site).href,
+};
 ---
 
-<SiteLayout title={pageTitle} description={pageDescription} cover={packs[0]?.cover_url}>
+<SiteLayout title={pageTitle} description={pageDescription} cover={packs[0]?.cover_url} structuredData={website}>
   <div class="catalog">
     <h1>4K Phone Wallpapers</h1>
 
@@ -62,7 +68,7 @@ const pageDescription =
 
     {packs.length === 0 ? (
       <div class="empty-catalog">
-        <p>wallpapercat makes themed 4K phone wallpaper packs for lock screens and home screens. Each pack includes nine full-resolution JPGs for personal use.</p>
+        <p>{siteName} makes themed 4K phone wallpaper packs for lock screens and home screens. Each pack includes nine full-resolution JPGs for personal use.</p>
         <p>No wallpaper packs are currently available. <a href="/pricing/">See pricing and what’s included</a>.</p>
       </div>
     ) : (

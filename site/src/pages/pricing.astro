@@ -1,14 +1,14 @@
 ---
 import PolicyLayout from "../layouts/PolicyLayout.astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
-import { getPackPrice } from "../lib/store";
+import { getPackPrice, siteName } from "../lib/store";
 
 const available = loadCatalog().filter(isListedPack)
   .map((pack) => ({ pack, price: getPackPrice(pack) }))
   .filter(({ price }) => price.amount !== undefined);
 ---
 
-<PolicyLayout title="Pricing" description="See the price, billing terms, and files included with wallpapercat’s 4K phone wallpaper packs.">
+<PolicyLayout title="Pricing" description={`See the price, billing terms, and files included with ${siteName}’s 4K phone wallpaper packs.`}>
   <section class="offer" aria-labelledby="offer-title">
     <h2 id="offer-title">4K phone wallpaper pack</h2>
     {available.length === 0 && <p class="price">US$2.99 <span>standard price per pack</span></p>}
