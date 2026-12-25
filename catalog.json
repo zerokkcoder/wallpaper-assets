@@ -1,5 +1,39 @@
 [
   {
+    "id": "pack-20261225-053606",
+    "created_at": "2026-12-25T04:44:10Z",
+    "theme_zh": "冬枝藏光",
+    "title_en": "Light Kept in Winter Branches",
+    "description_en": "A nine-image vertical winter series where one frost-rimmed mistletoe sprig glows amber and cyan above a mirror-black frozen pool. Designed for lock screens and home screens with quiet upper space, soft reflections, and low-contrast desktop areas.",
+    "tags": [
+      "winter lock screen wallpaper",
+      "dark minimal christmas art",
+      "mistletoe night photography",
+      "amber cyan glow",
+      "frosted pine forest",
+      "oled phone wallpaper"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261225-053606/pack-20261225-053606_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_5X63au8gULDYr8DqVWWPkT",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD"
+  },
+  {
     "id": "pack-20261225-042209",
     "created_at": "2026-12-25T04:19:21Z",
     "theme_zh": "向阳崖上花园",
