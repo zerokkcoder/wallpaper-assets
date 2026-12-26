@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261226-063149",
+    "created_at": "2026-12-26T06:09:28Z",
+    "theme_zh": "招牌字母排队买面包",
+    "title_en": "The Sign Letters Queue for Bread",
+    "description_en": "A bright six-color pixel-art series about shop-sign letters that hop down to queue for comma-shaped buns whenever the bakery oven opens, then rehang themselves in odd orders. Nine vertical scenes track the queue, its consequences, and the baker's cheerful fixes.",
+    "tags": [
+      "limited palette pixel art wallpaper",
+      "bright pixel bakery scene",
+      "walking sign letters illustration",
+      "playful pixel town wallpaper",
+      "flat color mobile wallpaper",
+      "absurd everyday pixel art"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-063149/pack-20261226-063149_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_0Bj3lQywiu8zLT7AMhBnBV",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Medium diagonal view: cobalt sign letter on tiny legs joins a bakery queue toward comma buns in a mustard tray; quiet cream top.",
+      "Wide negative-space view: a lone coral letter hops across a blank signboard gap, tiny legs outstretched, dropping comma-bun crumbs; quiet cream sky.",
+      "Layered medium view: shopkeeper on a short ladder rehangs misplaced cobalt letters while a teal counter hides three waiting buns and one escaping letter.",
+      "Vertical-axis wide view: the oven door closes; half-fed sign letters freeze mid-hop and swap buns, so the baker reopens it; quiet cream top.",
+      "Macro radial view: one comma-shaped bun sits on a teal plate, mustard spiral and coral crumbs visible, tiny cobalt letter footprints ringing its edge.",
+      "Low-horizon wide view: a small coral awning and cream rooftops beneath a broad empty sky; a thin cobalt letter queue threads along the pavement.",
+      "Edge-led medium view: a flour-dusted baker's hand enters left offering a bun to a mustard-aproned child counting cobalt letters on a central crate.",
+      "Wide negative-space view: quiet bakery façade above broad, continuous cream and teal bands filling the lower third; two tiny letters rest near a blank board.",
+      "Centered wide view: cobalt letters form a circular bun-sharing queue around the bakery before climbing fresh blank signboards; quiet cream sky above."
+    ]
+  },
+  {
     "id": "pack-20261226-060612",
     "created_at": "2026-12-26T06:00:53Z",
     "theme_zh": "先盖完的触手去寄信",
