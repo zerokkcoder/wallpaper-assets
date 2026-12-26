@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261226-060612",
+    "created_at": "2026-12-26T06:00:53Z",
+    "theme_zh": "先盖完的触手去寄信",
+    "title_en": "The First Arm Goes by Post",
+    "description_en": "A hand-stamped barkcloth graphic series follows an eight-armed octopus postal clerk whose first-finished arms fold into pre-paid parcels and return with incoming mail as fresh arms. The bright, matte, full-bleed set uses quiet upper space and calm lower blocks for everyday phone wallpaper.",
+    "tags": [
+      "barkcloth graphic wallpaper",
+      "octopus post office illustration",
+      "tapa print texture",
+      "earthy matte pattern art",
+      "all ages phone wallpaper",
+      "coral mail chute"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-060612/pack-20261226-060612_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_2XIQYZrxi1gvCHoUaEc2td",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "From above, an octopus at a round stamping table sends eight sucker-lined arms toward eight in-frame barkcloth parcels; quiet cream upper quarter, symmetrical matte geometry.",
+      "A single folded-arm parcel stands upright beside one carved stamp on broad raw-cream space; small soot shadow anchors center, empty top.",
+      "One finished arm cleanly folds into a tied parcel and slides down the coral chute; seven arms pause mid-stamp above climbing blank parcels; quiet cream top.",
+      "An opened incoming mail sack releases folded parcels along the central mail slot; each unfolds into a fresh sucker arm above neat stamped barkcloth; quiet cream top.",
+      "A sucker stamp presses clay-red ink onto a barkcloth deckle edge; concentric stamped rings lead from the left edge to a crisp impression; quiet cream upper space.",
+      "Open-air reef post office fills the coral causeway: octopus beneath striped awning, parcel shelves, tiny crab queue, coral chute, broad pale sky above.",
+      "A hermit-crab customer hugs a freshly stamped parcel whose end folds like an arm; an octopus arm arches overhead, framing the tiny worried face; quiet cream top.",
+      "Three folded barkcloth parcels and two round ink pots rest on a mid-frame shelf; broad raw-cream tabletop fills the lower third, quiet upper wall.",
+      "From a quiet cream sky, eight returned arms wave above ordered stamped parcels; one folded-arm parcel loops through the coral mail slot into a waiting stack."
+    ]
+  },
+  {
     "id": "pack-20261226-042837",
     "created_at": "2026-12-25T15:37:03Z",
     "theme_zh": "一鹿两读",
