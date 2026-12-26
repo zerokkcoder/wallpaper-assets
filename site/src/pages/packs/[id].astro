@@ -1,4 +1,7 @@
 ---
+import PackCard from "../../components/PackCard.astro";
+import { stylesFor } from "../../lib/styles";
+import { artwork } from "../../lib/artwork";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getBuyUrl, isListedPack, loadCatalog } from "../../lib/catalog";
 import { getPackPrice, siteName } from "../../lib/store";
@@ -22,7 +25,12 @@ export function getStaticPaths() {
 }
 
 const { pack, previousPack, nextPack } = Astro.props;
-const images = [pack.cover_url, ...pack.preview_urls];
+const art = artwork(pack);
+const images = [...pack.preview_urls, pack.cover_url];
+const styles = new Set(stylesFor(pack));
+const related = loadCatalog().filter(other => other.id !== pack.id && isListedPack(other))
+  .map(other => ({ other, score: stylesFor(other).filter(style => styles.has(style)).length }))
+  .sort((a, b) => b.score - a.score).slice(0, 4);
 const buyUrl = getBuyUrl(pack);
 const isTestCheckout = pack.waffo_environment === "test";
 const price = getPackPrice(pack);
@@ -69,13 +77,33 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     <header class="pack-heading">
       <h1>{pack.title_en}</h1>
       <p class="pack-specs">{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</p>
-      <p class="pack-price">{price.label}</p>
-      <a class="pack-share" href={shareUrl} target="_blank" rel="noopener noreferrer">
-        Share on X<span class="visually-hidden"> (opens in a new tab)</span>
-      </a>
+      <div class="purchase-row">
+        <p class="pack-price">{price.label}</p>
+        {buyUrl && (
+          <div class="pack-purchase">
+            <form method="post" action={buyUrl} target="_blank" data-purchase-pack={pack.id}>
+              <button class="buy-pack" type="submit">
+                {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
+                <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+              </button>
+            </form>
+            <div id="purchased-pack" hidden>
+              <a class="buy-pack" id="purchased-download">Download wallpaper pack <span aria-hidden="true">↓</span></a>
+              <p role="status">Already purchased · <a id="purchased-order">View order details</a></p>
+              <p>Your order reference is cached in this browser. This shortcut is available for up to seven days and depends on this site’s cookies.</p>
+            </div>
+            {isTestCheckout && <p>Simulated payment in Waffo Pancake Test Mode.</p>}
+          </div>
+        )}
+      </div>
     </header>
 
     <section class="gallery" aria-label="Wallpaper gallery">
+      <div class="gallery-tabs">
+        {pack.preview_urls.length > 0 && <a href={images[0]} data-slide="0" aria-current="true">Lock screen</a>}
+        <a href={pack.cover_url} data-slide={pack.preview_urls.length}>Full set</a>
+        {art && <a class="enlarge" href={art.large}>Cover detail ↗</a>}
+      </div>
       <ul
         id="pack-images"
         class="gallery-slides"
@@ -85,12 +113,15 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
         {images.map((url, index) => (
           <li class="gallery-slide">
             <figure>
-              <img
-                src={url}
-                alt={index === 0 ? `${pack.title_en} wallpaper collection cover` : pack.preview_descriptions?.[index - 1] ?? `${pack.title_en} wallpaper preview ${index}`}
-                loading={index === 0 ? "eager" : "lazy"}
-              />
-              {index > 0 && pack.preview_descriptions?.[index - 1] && (
+              <a href={url} class="enlarge" aria-label={`Enlarge preview ${index + 1}`}>
+                <img
+                  src={url}
+                  alt={index === pack.preview_urls.length ? `${pack.title_en} wallpaper collection cover` : pack.preview_descriptions?.[index] ?? `${pack.title_en} wallpaper preview ${index + 1}`}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+                <span aria-hidden="true">⤢</span>
+              </a>
+              {pack.preview_descriptions?.[index] && (
                 <figcaption>{pack.preview_descriptions[index - 1]}</figcaption>
               )}
             </figure>
@@ -108,6 +139,12 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
           </button>
         </div>
       )}
+      <dialog aria-label="Enlarged preview" id="zoom">
+        <form method="dialog"><button aria-label="Close preview">×</button></form>
+        <div class="pan" tabindex="0">
+          <img alt="" />
+        </div>
+      </dialog>
     </section>
 
     {(pack.description_en || buyUrl) && (
@@ -132,23 +169,21 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
                 </div>
               )}
             </dl>
-            <form method="post" action={buyUrl} target="_blank" data-purchase-pack={pack.id}>
-              <button class="buy-pack" type="submit">
-                {isTestCheckout ? "Test checkout" : "Buy 4K pack"}
-                <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
-              </button>
-            </form>
-            <div id="purchased-pack" hidden>
-              <a class="buy-pack" id="purchased-download">Download wallpaper pack <span aria-hidden="true">↓</span></a>
-              <p role="status">Already purchased · <a id="purchased-order">View order details</a></p>
-              <p>Your order reference is cached in this browser. This shortcut is available for up to seven days and depends on this site’s cookies.</p>
-            </div>
-            {isTestCheckout && <p>Simulated payment in Waffo Pancake Test Mode.</p>}
+            <a class="pack-share" href={shareUrl} target="_blank" rel="noopener noreferrer">
+              Share on X<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         )}
       </div>
     )}
   </article>
+
+  {related.length > 0 && (
+    <section class="related">
+      <h2>More to explore</h2>
+      <div>{related.map(({ other }) => <PackCard pack={other} />)}</div>
+    </section>
+  )}
 
   {(previousPack || nextPack) && (
     <nav class="pack-navigation" aria-label="More wallpaper packs">
@@ -199,7 +234,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
 
   h1 {
     max-width: 16ch;
-    font-size: clamp(2.65rem, 6vw, 5.6rem);
+    font-size: clamp(2.35rem, 4.7vw, 4.45rem);
     line-height: 0.98;
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -211,8 +246,16 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     font-size: 0.86rem;
   }
 
+  .purchase-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    margin-top: 1rem;
+  }
+
   .pack-price {
-    margin: 0.7rem 0 0;
+    margin: 0;
     font-size: 1.25rem;
     font-weight: 600;
   }
@@ -351,6 +394,67 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     min-width: 0;
   }
 
+  .related { margin-bottom: 3rem; }
+  .related > h2 { margin-bottom: 1rem; font-size: 2.3rem; }
+  .related > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  @media (min-width: 52rem) {
+    .related > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .gallery-tabs {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1.15rem);
+    align-items: center;
+    font-size: 0.88rem;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .gallery-tabs a {
+    text-decoration: none;
+    color: var(--muted);
+    padding-block: 0.55rem;
+    border-bottom: 2px solid transparent;
+  }
+  .gallery-tabs a[aria-current="true"], .gallery-tabs a:hover {
+    color: var(--ink);
+    border-color: currentColor;
+  }
+  .gallery-tabs .enlarge { margin-left: auto; color: var(--accent); }
+  figure .enlarge { position: relative; min-height: 0; cursor: zoom-in; }
+  .enlarge span, #zoom button {
+    position: absolute;
+    right: 0.6rem;
+    top: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--paper);
+    font: 1.6rem / 1 var(--sans);
+    z-index: 1;
+  }
+  #zoom button { cursor: pointer; }
+  #zoom {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    padding: 0;
+    background: #151512;
+  }
+  :global(html:has(#zoom[open])) { overflow: hidden; }
+  .pan { overflow: auto; height: 100%; }
+  .pan img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+  }
+  .pan img.expanded { width: auto; height: auto; margin: auto; cursor: zoom-out; }
   .gallery-slides {
     display: flex;
     overflow-x: auto;
@@ -361,7 +465,8 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     margin: 0;
     padding: 0;
     list-style: none;
-    background: var(--mat);
+    background: #f2f0eb;
+    border-radius: 0.8rem;
   }
 
   .gallery-slide {
@@ -466,7 +571,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     }
 
     .gallery-slide {
-      height: min(74svh, 45rem);
+      height: clamp(28rem, 65svh, 45rem);
     }
   }
 
@@ -542,6 +647,29 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
     });
   }
 
+  const zoom = document.querySelector<HTMLDialogElement>("#zoom")!;
+  const photo = zoom.querySelector("img")!;
+  const pan = zoom.querySelector(".pan")!;
+  document.querySelectorAll<HTMLAnchorElement>(".enlarge").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      photo.src = link.href;
+      photo.alt = link.querySelector("img")?.alt ?? "Cropped artwork detail";
+      photo.classList.remove("expanded");
+      zoom.showModal();
+    });
+  });
+  photo.addEventListener("click", event => {
+    const scale = Math.min(photo.width / photo.naturalWidth, photo.height / photo.naturalHeight);
+    if (!scale || !Number.isFinite(scale)) return;
+    const x = (event.offsetX - photo.width / 2) / scale + photo.naturalWidth / 2;
+    const y = (event.offsetY - photo.height / 2) / scale + photo.naturalHeight / 2;
+    if (photo.classList.toggle("expanded")) {
+      pan.scrollTo(x - pan.clientWidth / 2, y - pan.clientHeight / 2);
+    }
+  });
+  const tabs = document.querySelectorAll<HTMLAnchorElement>("[data-slide]");
   const slides = document.querySelector<HTMLUListElement>("#pack-images");
   const controls = document.querySelector<HTMLDivElement>("#gallery-controls");
   const position = controls?.querySelector("output");
@@ -549,7 +677,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
 
   if (slides && controls && position && previousButton && nextButton) {
     const total = slides.children.length;
-    const currentIndex = () => Math.round(slides.scrollLeft / slides.clientWidth);
+    const currentIndex = () => Math.max(0, Math.min(total - 1, Math.round(slides.scrollLeft / slides.clientWidth)));
 
     const goTo = (index: number) => {
       const target = Math.max(0, Math.min(index, total - 1));
@@ -558,12 +686,18 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
 
     const updateControls = () => {
       const index = currentIndex();
-      const label = `${index + 1} / ${total}`;
+      const overview = index === total - 1;
+      const label = overview ? "Full set" : `${index + 1} / ${total - 1}`;
+      tabs.forEach(tab => tab.setAttribute("aria-current", String(overview === (tab.dataset.slide !== "0"))));
       if (position.value !== label) position.value = label;
       previousButton.setAttribute("aria-disabled", String(index === 0));
       nextButton.setAttribute("aria-disabled", String(index === total - 1));
     };
 
+    tabs.forEach(tab => tab.addEventListener("click", event => {
+      event.preventDefault();
+      goTo(Number(tab.dataset.slide));
+    }));
     previousButton.addEventListener("click", () => goTo(currentIndex() - 1));
     nextButton.addEventListener("click", () => goTo(currentIndex() + 1));
     slides.addEventListener("scroll", updateControls, { passive: true });

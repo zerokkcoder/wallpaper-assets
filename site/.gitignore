@@ -28,3 +28,5 @@ listener-public.pem
 dist
 .wrangler
 .vscode
+
+/public/art/

@@ -1,0 +1,75 @@
+---
+import type { WallpaperPack } from "../lib/catalog";
+import { artwork } from "../lib/artwork";
+import { getPackPrice } from "../lib/store";
+
+interface Props {
+  pack: WallpaperPack;
+  eager?: boolean;
+}
+const { pack, eager = false } = Astro.props;
+const art = artwork(pack);
+---
+<a class="pack-card" href={`/packs/${encodeURIComponent(pack.id)}/`}>
+  <div class="pack-cover">
+    <img
+      src={art?.src ?? pack.preview_urls[0] ?? pack.cover_url}
+      srcset={art?.srcset}
+      sizes={art ? "(min-width: 87rem) 300px, (min-width: 64rem) 22vw, (min-width: 45rem) 30vw, 46vw" : undefined}
+      loading={eager ? "eager" : "lazy"}
+      class:list={{ mockup: !art && pack.preview_urls.length > 0 }}
+      alt=""
+    />
+    <span class="quantity">
+      <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="5" y="2" width="11" height="11" rx="2"/><path d="M2 5v9a2 2 0 0 0 2 2h9"/>
+      </svg>
+      {pack.count}<span class="visually-hidden"> wallpapers</span>
+    </span>
+  </div>
+  <h2>{pack.title_en}</h2>
+  <p>{pack.resolution.replace("x", " × ")} <strong>{getPackPrice(pack).label}</strong></p>
+</a>
+
+<style>
+  .pack-card { display: block; color: inherit; text-decoration: none; }
+  .pack-cover {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--mat);
+    margin-bottom: 0.8rem;
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .mockup { object-fit: cover; transform: scale(1.28); object-position: center 59%; }
+  .quantity {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 2rem;
+    color: white;
+    background: rgb(18 18 18 / 65%);
+    font-size: 0.8rem;
+  }
+  h2 { font-size: clamp(1.35rem, 2.15vw, 2rem); line-height: 1.1; text-wrap: balance; }
+  .pack-card:hover h2 { color: var(--accent); }
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    justify-content: space-between;
+    margin: 0.45rem 0 0;
+    color: var(--muted);
+    font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+  }
+  strong { color: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    img { transition: scale 350ms; }
+    .pack-card:hover img { scale: 1.035; }
+  }
+</style>

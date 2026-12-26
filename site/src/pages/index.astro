@@ -1,7 +1,9 @@
 ---
+import { stylesFor } from "../lib/styles";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
-import { getPackPrice, siteName } from "../lib/store";
+import PackCard from "../components/PackCard.astro";
+import { siteName } from "../lib/store";
 
 const packs = loadCatalog()
   .filter(isListedPack)
@@ -15,13 +17,8 @@ for (const { tags } of packs) {
     tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
   }
 }
-const popularTags = [...tagCounts]
-  .sort(([left, leftCount], [right, rightCount]) => rightCount - leftCount || left.localeCompare(right))
-  .slice(0, 4)
-  .map(([tag]) => tag);
-const remainingTags = [...tagCounts.keys()]
-  .filter((tag) => !popularTags.includes(tag))
-  .sort((left, right) => left.localeCompare(right));
+const styles = [...new Set(packs.flatMap(stylesFor))];
+const remainingTags = [...tagCounts.keys()].sort((a, b) => a.localeCompare(b));
 
 const pageTitle = "4K Phone Wallpaper Packs";
 const pageDescription =
@@ -43,8 +40,8 @@ const website = Astro.site && {
         <button type="button" class="filter-tag" data-filter="" aria-pressed="true">
           All <span class="filter-count">{packs.length}</span>
         </button>
-        {popularTags.map((tag) => (
-          <button type="button" class="filter-tag" data-filter={tag} aria-pressed="false">
+        {styles.map((tag) => (
+          <button type="button" class="filter-tag" data-filter={"style:" + tag} aria-pressed="false">
             {tag}
           </button>
         ))}
@@ -74,17 +71,8 @@ const website = Astro.site && {
     ) : (
       <section id="pack-grid" class="pack-grid" aria-label="Wallpaper packs">
         {packs.map((pack, index) => (
-          <article data-tags={JSON.stringify(pack.tags)}>
-            <a class="pack-card" href={`/packs/${encodeURIComponent(pack.id)}/`}>
-              <div class="pack-cover">
-                <img src={pack.cover_url} alt="" loading={index < 2 ? "eager" : "lazy"} />
-              </div>
-              <h2>{pack.title_en}</h2>
-              <p class="pack-card-meta">
-                <span>{pack.count} wallpapers <span aria-hidden="true">·</span> {pack.resolution.replace("x", " × ")}</span>
-                <span class="pack-card-price">{getPackPrice(pack).label}</span>
-              </p>
-            </a>
+          <article data-tags={JSON.stringify([...pack.tags, ...stylesFor(pack).map(style => "style:" + style)])}>
+            <PackCard pack={pack} eager={index < 4} />
           </article>
         ))}
       </section>
@@ -196,58 +184,6 @@ const website = Astro.site && {
     gap: clamp(1.25rem, 4vw, 2.75rem) clamp(0.75rem, 2vw, 1.7rem);
   }
 
-  .pack-card {
-    display: block;
-    height: 100%;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--line);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .pack-cover {
-    aspect-ratio: 3 / 4;
-    margin-bottom: 0.7rem;
-    background: var(--mat);
-  }
-
-  .pack-cover img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .pack-card h2 {
-    font-size: clamp(1.3rem, 2.2vw, 2rem);
-    line-height: 1.06;
-    text-wrap: balance;
-  }
-
-  .pack-card:hover h2 {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.17em;
-  }
-
-  .pack-card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.2rem 0.7rem;
-    margin: 0.35rem 0 0;
-    color: var(--muted);
-    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
-  }
-
-  .pack-card-price {
-    color: var(--ink);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
   .empty-catalog {
     color: var(--muted);
   }
@@ -280,6 +216,7 @@ const website = Astro.site && {
   buttons?.forEach((button) => {
     button.addEventListener("click", () => {
       const tag = button.dataset.filter;
+      const label = tag?.replace(/^style:/, "");
       const fromExtraTags = extraFilters?.contains(button);
       buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
 
@@ -297,7 +234,7 @@ const website = Astro.site && {
       }
       if (filterStatus) {
         const noun = visibleCount === 1 ? "wallpaper pack" : "wallpaper packs";
-        filterStatus.textContent = `Showing ${visibleCount} ${noun}${tag ? ` tagged ${tag}` : ""}.`;
+        filterStatus.textContent = `Showing ${visibleCount} ${noun}${tag ? ` tagged ${label}` : ""}.`;
       }
     });
   });

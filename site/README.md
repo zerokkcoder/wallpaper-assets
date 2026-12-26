@@ -46,6 +46,8 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 The site builds from the parent repository's public `catalog.json`. Keep pack details, tags, specs, covers and individual previews in each record. Use `cover_en_url` for the English cover when available. Keep original image URLs and ZIP URLs out of the public catalog.
 
+The build runs `prepare-art.mjs` before Astro. It crops the first public lock-screen preview for each listed pack and creates 360, 720 and 1080 px WebP images under `public/art/`. Run `node prepare-art.mjs` before local development for the same previews. The cache assumes immutable release URLs. If a preview cannot be processed, the card uses the public mockup and the cover detail link is omitted. Update the crop coordinates when the bot changes its mockup geometry.
+
 For purchasable packs, set `waffo_product_id` to the Pancake product ID, `waffo_environment` to `test_mode` or `live_mode`, and `currency` to its ISO 4217 code. Existing `test` and `prod` entries work as well. Set `price_cents` from the confirmed product price in the currency's smallest unit. For example, `299` with `USD` displays as US$2.99. The homepage, pricing page, sitemap and production pack pages show live products. My orders lists completed live orders from the current browser.
 
 ### Run a test checkout
