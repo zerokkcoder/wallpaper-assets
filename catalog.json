@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261226-042837",
+    "created_at": "2026-12-25T15:37:03Z",
+    "theme_zh": "一鹿两读",
+    "title_en": "One Deer, Two Readings",
+    "description_en": "A nine-wallpaper vertical series in matte gouache and ink: at four o'clock, peg-hoofed cloth deer on a Kente-strip clothesline are both running deer and hanging sheets, and children tap pegs to flip and steer them. Designed for lock screens with quiet cream tops and a low-contrast desktop image.",
+    "tags": [
+      "kente cloth deer wallpaper",
+      "peg-hoofed cloth deer",
+      "laundry line fantasy illustration",
+      "double silhouette optical joke",
+      "sunlit courtyard gouache wallpaper",
+      "vertical phone wallpaper series"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261226-042837/pack-20261226-042837_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_6KvC1mEg5CnNTipLYIzZLs",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Front view of one peg-hoofed cloth deer on the clothesline, stepped Kente body reading as running deer and hanging sheet, quiet cream top.",
+      "Close side view of one wooden peg hoof and striped sheet edge, large cream wall negative space, small deer shadow below.",
+      "Low courtyard angle: the herd's stepped shadows read as hanging sheets while real cloth deer trot diagonally toward peg basket, cream top.",
+      "At four, a child taps a wooden peg; layered cloth deer and sheet shadows flip readings along the same Kente strip, quiet wall above.",
+      "Macro through a peg gap: woven indigo-marigold strip edge forms a tiny deer antler and folded sheet corner, cream border around.",
+      "Low tiled-floor view across the full courtyard, clothesline herd and children tapping pegs beneath a broad quiet cream sky.",
+      "Close on a child's clapping hands above the wicker peg basket; peg-hoofed deer pivot and their shadows flip to laundry, quiet cream rim.",
+      "Low-contrast cream wall and pale tiled floor, tiny cloth deer herd along an upper clothesline edge, open pale lower third for icons and Dock.",
+      "At five, dry sheets flatten into striped rectangles while children lift one last peg-hoofed deer whose diagonal shadow still runs."
+    ]
+  },
+  {
     "id": "pack-20261225-141520",
     "created_at": "2026-12-25T12:52:29Z",
     "theme_zh": "晾衣绳上的布鹿",
