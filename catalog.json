@@ -1,5 +1,50 @@
 [
   {
+    "id": "pack-20261227-062253",
+    "created_at": "2026-12-26T13:42:12Z",
+    "theme_zh": "米粒开版",
+    "title_en": "Millet Goes to Press",
+    "description_en": "A bright pop screen-print wallpaper series where a plump house sparrow's noon pecks turn a stretched millet screen into peeling halftone twins and folded coral bowl stacks. Flat cream, celadon and cinnabar inks keep the courtyard transformation playful and legible for vertical wallpaper.",
+    "tags": [
+      "pop screen print wallpaper",
+      "house sparrow illustration",
+      "millet halftone art",
+      "coral bowl surreal",
+      "cream celadon cinnabar",
+      "playful courtyard scene"
+    ],
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_01.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_02.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_03.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_04.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_05.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_06.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_07.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_08.jpg",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/pack-20261227-062253/pack-20261227-062253_preview_09.jpg"
+    ],
+    "waffo_product_id": "PROD_19IB7ppUlZS9hYAjrhwUpw",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "preview_descriptions": [
+      "Eye-level view of plump sparrow pecking millet-dot screen; one coarse halftone twin lifts from celadon cloth while long spoon squeegees; quiet cream top quarter.",
+      "A single peeled halftone twin curls loose on a large cream tile field; coral rim dot and celadon shadow at lower edge, quiet upper area.",
+      "Low-horizon courtyard view: a queue of folded coral bowls marches into a wicker basket, toppling the flour sifter while the sparrow watches from the tiled threshold; quiet cream top quarter.",
+      "Overhead radial view: long spoon taps the screen, reversing the print so one dried coral bowl unfolds into a tiny sparrow and the real sparrow gains a halftone ring.",
+      "Macro centered on beak piercing one millet dot; coarse cinnabar and celadon halftone dots spread across wet screen, with a peeled twin edge curling beside the coral rim.",
+      "High-horizon courtyard panorama from kitchen door: sparrow, millet screen, coral bowl and long spoon at center, printed twins peeling into a long bowl queue; quiet cream upper wall.",
+      "Edge-led view past a child's hand lifting a colander of printed coral bowls; at the far side the sparrow wears one bowl as a sun hat and pecks again.",
+      "Layered close view of long spoon resting across folded coral bowls and leftover millet dots; bottom third is a continuous celadon-to-cream color block, quiet upper cream.",
+      "Vertical-axis view of a neat row of printed bowls unfolding into halftone twins that carry millet dots back to the coral bowl; long spoon bridges them, quiet cream top quarter."
+    ]
+  },
+  {
     "id": "pack-20261226-134132",
     "created_at": "2026-12-26T06:32:19Z",
     "theme_zh": "梳齿上的小镇",
