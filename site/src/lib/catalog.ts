@@ -11,6 +11,7 @@ export interface WallpaperPack {
   resolution: string;
   count: number;
   cover_url: string;
+  sample_url?: string;
   preview_urls: string[];
   preview_descriptions?: (string | undefined)[];
   waffo_product_id?: string;
@@ -109,6 +110,9 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
           : "2160x3840",
       count: typeof item.count === "number" && item.count > 0 ? item.count : 9,
       cover_url: coverUrl,
+      sample_url: /^pack-\d{8}-\d{6}$/.test(item.id) &&
+        item.sample_url === `https://github.com/zerokkcoder/wallpaper-assets/releases/download/${item.id}/${item.id}_sample_1080.jpg`
+        ? item.sample_url : undefined,
       preview_urls: previews.map(({ url }) => url),
       preview_descriptions: previews.map(({ description }) => description),
       waffo_product_id: /^PROD_[A-Za-z0-9]+$/.test(productId) ? productId : undefined,
