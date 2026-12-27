@@ -1,3 +1,4 @@
+import { collections } from "../lib/styles";
 import type { APIRoute } from "astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
 
@@ -9,13 +10,14 @@ function escapeXml(value: string) {
 export const GET: APIRoute = ({ site }) => {
   if (!site) throw new Error("Set the production site URL in astro.config.mjs");
 
+  const listed = loadCatalog().filter(isListedPack);
   const entries = [
-    ...["/", "/pricing/"].map((path) => `  <url><loc>${escapeXml(new URL(path, site).href)}</loc></url>`),
-    ...loadCatalog()
-      .filter(isListedPack)
+    ...["/", "/pricing/", ...collections(listed).map(group => group.path)].map((path) => `  <url><loc>${escapeXml(new URL(path, site).href)}</loc></url>`),
+    ...listed
       .map((pack) => {
         const loc = new URL(`/packs/${encodeURIComponent(pack.id)}/`, site);
-        const images = [...new Set([pack.cover_url, ...pack.preview_urls])]
+        const images = [...new Set([pack.cover_url, ...pack.preview_urls,
+          ...(import.meta.env.PUBLIC_SAMPLE_MODE !== "off" && import.meta.env.PUBLIC_SAMPLE_MODE !== "experiment" && pack.sample_url ? [pack.sample_url] : [])])]
           .flatMap((image) => {
             const url = URL.parse(image, site);
             if (!url || !["https:", "http:"].includes(url.protocol)) return [];

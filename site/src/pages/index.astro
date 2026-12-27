@@ -1,5 +1,5 @@
 ---
-import { stylesFor } from "../lib/styles";
+import { collections, stylesFor } from "../lib/styles";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { isListedPack, loadCatalog } from "../lib/catalog";
 import PackCard from "../components/PackCard.astro";
@@ -17,6 +17,7 @@ for (const { tags } of packs) {
     tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
   }
 }
+const groups = collections(packs);
 const styles = [...new Set(packs.flatMap(stylesFor))];
 const remainingTags = [...tagCounts.keys()].sort((a, b) => a.localeCompare(b));
 
@@ -35,6 +36,9 @@ const website = Astro.site && {
   <div class="catalog">
     <h1>4K Phone Wallpapers</h1>
 
+    {groups.length > 0 && <nav aria-label="Wallpaper collections" class="collections">
+      {groups.map(group => <a href={group.path}>{group.name} wallpapers ({group.packs.length})</a>)}
+    </nav>}
     {tagCounts.size > 0 && (
       <section id="pack-filters" class="filters" aria-label="Filter wallpaper packs by tag">
         <button type="button" class="filter-tag" data-filter="" aria-pressed="true">
@@ -90,6 +94,8 @@ const website = Astro.site && {
     line-height: 0.96;
     letter-spacing: -0.025em;
   }
+
+  .collections { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; color: var(--accent); }
 
   .filters {
     position: relative;

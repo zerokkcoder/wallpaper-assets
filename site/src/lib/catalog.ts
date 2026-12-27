@@ -11,6 +11,7 @@ export interface WallpaperPack {
   resolution: string;
   count: number;
   cover_url: string;
+  seo?: { category?: string; subjects: string[]; colors: string[]; primary_keyword?: string };
   sample_url?: string;
   preview_urls: string[];
   preview_descriptions?: (string | undefined)[];
@@ -91,7 +92,15 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
       return [{ url: url.trim(), description: typeof description === "string" ? description.trim() || undefined : undefined }];
     }) : [];
 
+    const seo = item.seo && typeof item.seo === "object" ? item.seo as Record<string, unknown> : undefined;
+    const strings = (value: unknown) => Array.isArray(value)
+      ? value.filter((v): v is string => typeof v === "string" && !!v.trim()) : [];
     return [{
+      seo: seo ? {
+        category: typeof seo.category === "string" ? seo.category : undefined,
+        subjects: strings(seo.subjects), colors: strings(seo.colors),
+        primary_keyword: typeof seo.primary_keyword === "string" ? seo.primary_keyword : undefined,
+      } : undefined,
       id: String(item.id).trim(),
       created_at: typeof item.created_at === "string" ? item.created_at : undefined,
       theme_zh: typeof item.theme_zh === "string" ? item.theme_zh : undefined,

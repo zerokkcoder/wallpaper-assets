@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PackCard from "../../components/PackCard.astro";
+import { isListedPack, loadCatalog } from "../../lib/catalog";
+import { collections } from "../../lib/styles";
+
+export function getStaticPaths() {
+  const groups = collections(loadCatalog().filter(isListedPack));
+  return groups.map(({slug, name, intro, packs}) => ({
+    params: {slug}, props: {name, intro, packs, links: groups.filter(group => group.slug !== slug)}
+  }));
+}
+const { name, intro, packs, links } = Astro.props;
+const title = name + " Phone Wallpapers in 4K";
+---
+<SiteLayout title={title} description={intro} cover={packs[0].cover_url}>
+  <header>
+    <a href="/">← All wallpapers</a>
+    <h1>{title}</h1>
+    <p>{intro}</p>
+  </header>
+  <section aria-label={title}>
+    {packs.map((pack,i) => <PackCard pack={pack} eager={i < 4} />)}
+  </section>
+  <nav aria-label="More collections">
+    {links.map(link => <a href={link.path}>{link.name} wallpapers</a>)}
+  </nav>
+</SiteLayout>
+<style>
+  header, nav { padding-block: 2.5rem; }
+  h1 { font-size: clamp(2.5rem,6vw,5rem); margin-block: 1rem; line-height: 1; }
+  p { max-width: 55ch; color: var(--muted); }
+  section { display:grid; gap:clamp(1rem,3vw,2rem); grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media(min-width: 56rem) { section { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  nav { display:flex; flex-wrap:wrap; gap:1rem; }
+</style>

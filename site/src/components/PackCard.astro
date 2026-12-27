@@ -18,7 +18,7 @@ const art = artwork(pack);
       sizes={art ? "(min-width: 87rem) 300px, (min-width: 64rem) 22vw, (min-width: 45rem) 30vw, 46vw" : undefined}
       loading={eager ? "eager" : "lazy"}
       class:list={{ mockup: !art && pack.preview_urls.length > 0 }}
-      alt=""
+      alt={pack.preview_descriptions?.[0] ?? pack.title_en + " phone wallpapers"}
     />
     <span class="quantity">
       <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
