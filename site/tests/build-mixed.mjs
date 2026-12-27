@@ -9,11 +9,12 @@ const site=join(dir,"site");
 const base="https://github.com/zerokkcoder/wallpaper-assets/releases/download/";
 const items=Array.from({length:4},(_,i)=>{
   const id="pack-20261227-00000"+i;
-  return { id, title_en:"Fixture "+i, cover_url:"/cover.jpg", tags:["forest"], waffo_product_id:"PROD_123",
+  const release_tag = i === 1 ? "wallpapers-0001" : id;
+  return { id, release_tag, title_en:"Fixture "+i, cover_url:"/cover.jpg", tags:["forest"], waffo_product_id:"PROD_123",
     currency:"USD", price_cents:299, waffo_environment:"live_mode",
-    preview_urls:Array.from({length:9},(_,j)=>base+id+"/"+j+(i?".webp":".jpg")),
+    preview_urls:Array.from({length:9},(_,j)=>base+release_tag+"/"+j+(i?".webp":".jpg")),
     preview_descriptions:Array.from({length:9},(_,j)=>"Scene "+j),
-    sample_url:i===1?base+id+"/"+id+"_sample_1080.jpg":undefined };
+    sample_url:i===1?base+release_tag+"/"+id+"_sample_1080.jpg":undefined };
 });
 try {
   mkdirSync(site);

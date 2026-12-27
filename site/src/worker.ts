@@ -2,6 +2,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { WaffoPancake, WaffoPancakeError, verifyWebhook, type WebhookEventData } from "@waffo/pancake-ts";
 import catalog from "../../catalog.json";
+import { packAsset } from "./lib/release";
 import { parseCatalog } from "./lib/catalog";
 import { renderCheckoutPage } from "./lib/checkout-page";
 
@@ -20,6 +21,7 @@ interface Checkout {
   analytics?: ReturnType<typeof attribution>;
   token: string;
   packId: string;
+  releaseTag?: string;
   productId: string;
   currency: string;
   environment: "test" | "prod";
@@ -33,8 +35,6 @@ interface CompletedOrder {
 
 const checkoutPath = "/api/checkout/waffo";
 const checkoutIdPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
-const packIdPattern = /^pack-[0-9]{8}-[0-9]{6}$/;
-const releaseDownloads = "https://github.com/zerokkcoder/wallpaper-assets/releases/download";
 const packs = new Map(parseCatalog(catalog).map((pack) => [pack.id, pack]));
 const privateHeaders = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" };
 
@@ -70,7 +70,7 @@ export class WaffoOrder extends DurableObject<Env> {
     const checkout = await this.ctx.storage.get<Checkout>("checkout");
     if (!checkout || checkout.token !== token) return undefined;
     const order = await this.ctx.storage.get<CompletedOrder>("order");
-    return { packId: checkout.packId, environment: checkout.environment ?? "test", order };
+    return { packId: checkout.packId, releaseTag: checkout.releaseTag, environment: checkout.environment ?? "test", order };
   }
 
   async alarm() {
@@ -80,11 +80,6 @@ export class WaffoOrder extends DurableObject<Env> {
 
 function reply(message: string, status: number) {
   return new Response(message, { status, headers: privateHeaders });
-}
-
-function originalZipUrl(packId: string) {
-  if (!packIdPattern.test(packId)) return undefined;
-  return `${releaseDownloads}/${packId}/${packId}_4K_Pack.zip`;
 }
 
 function checkoutCookies(request: Request) {
@@ -169,7 +164,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
   }
   const privateKey = environment === "prod" ? env.WAFFO_LIVE_PRIVATE_KEY : env.WAFFO_PRIVATE_KEY;
   if (!env.WAFFO_MERCHANT_ID || !privateKey) return reply("Checkout is unavailable", 503);
-  const downloadUrl = originalZipUrl(pack.id);
+  const downloadUrl = packAsset(pack.id, pack.release_tag, "4K_Pack.zip");
   if (!downloadUrl) return reply("Wallpaper download is unavailable", 404);
   try {
     const asset = await fetch(downloadUrl, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(5000) });
@@ -198,7 +193,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
     if (checkoutUrl.protocol !== "https:") throw new Error("Invalid checkout URL");
     await env.ORDERS.getByName(id).start({
       analytics: attribution(request.headers.get("Cookie") ?? ""),
-      token, packId: pack.id, productId: pack.waffo_product_id, currency: pack.currency, environment,
+      token, packId: pack.id, releaseTag: pack.release_tag, productId: pack.waffo_product_id, currency: pack.currency, environment,
     });
     return new Response(null, {
       status: 303,
@@ -263,7 +258,7 @@ async function returnFromCheckout(request: Request, url: URL, env: Env, ctx: Exe
     });
   }
   if (isDownload) {
-    const downloadUrl = originalZipUrl(packId);
+    const downloadUrl = packAsset(packId, checkout.releaseTag ?? packs.get(packId)?.release_tag, "4K_Pack.zip");
     if (!downloadUrl) {
       return reply("Download is currently unavailable. Contact huanggz0315@gmail.com with your order ID.", 404);
     }

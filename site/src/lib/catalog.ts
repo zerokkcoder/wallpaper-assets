@@ -1,3 +1,4 @@
+import { packAsset, releaseTag } from "./release.ts";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -12,6 +13,7 @@ export interface WallpaperPack {
   count: number;
   cover_url: string;
   seo?: { category?: string; subjects: string[]; colors: string[]; primary_keyword?: string };
+  release_tag?: string;
   sample_url?: string;
   preview_urls: string[];
   preview_descriptions?: (string | undefined)[];
@@ -119,8 +121,9 @@ export function parseCatalog(parsed: unknown): WallpaperPack[] {
           : "2160x3840",
       count: typeof item.count === "number" && item.count > 0 ? item.count : 9,
       cover_url: coverUrl,
-      sample_url: /^pack-\d{8}-\d{6}$/.test(item.id) &&
-        item.sample_url === `https://github.com/zerokkcoder/wallpaper-assets/releases/download/${item.id}/${item.id}_sample_1080.jpg`
+      release_tag: releaseTag(item.id, item.release_tag),
+      sample_url: typeof item.sample_url === "string" &&
+        item.sample_url === packAsset(item.id, item.release_tag, "sample_1080.jpg")
         ? item.sample_url : undefined,
       preview_urls: previews.map(({ url }) => url),
       preview_descriptions: previews.map(({ description }) => description),
