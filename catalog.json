@@ -1,5 +1,69 @@
 [
   {
+    "id": "pack-20261227-164825",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-27T16:48:59Z",
+    "theme_zh": "一喷嚏，条纹滚",
+    "title_en": "One Sneeze, One Rolling Stripe",
+    "description_en": "A nine-panel woven market series where every sneeze rolls a fringed stripe from one awning to the next, turning vendors into nimble stripe-shepherds. Bright matte color bands, stepped stalls, and calm cream tops make the set lively and easy to live with as all-ages wallpapers.",
+    "tags": [
+      "woven market wallpaper",
+      "andean textile illustration",
+      "striped awning sneeze",
+      "rolling fringed band",
+      "matte flat pattern",
+      "all ages wallpaper"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "fringed rolling stripe",
+        "stepped striped awning",
+        "wooden shuttle hook",
+        "tasseled catch hoop"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "yellow",
+        "indigo",
+        "coral"
+      ],
+      "primary_keyword": "woven market wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_1MzYFZWr0R50ZtGEBehdLe",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-164825_sample_1080.jpg",
+    "preview_descriptions": [
+      "Frontal view: a maize-poncho vendor sneezes beneath a stepped striped awning while one fringed band unrolls into a loose coil.",
+      "Wide negative-space view: a tiny child raises a tasseled catch hoop across an empty cream plaza as one fringed band rolls near.",
+      "Diagonal view: the neighboring awning has grown too long; its vendor levers a trapped customer free with a wooden shuttle hook.",
+      "Layered view: two rolling fringed bands collide mid-plaza and knot into a striped footbridge; shoppers cross above while awnings meet.",
+      "Macro view through a wooden shuttle hook's eye: a coral fringe knot caught mid-roll beside looping turquoise thread and woven rim.",
+      "High-horizon panorama: stepped stalls ring a broad plaza while many fringed bands roll between awnings and vendors hook them.",
+      "Close edge-led view along a catch-hoop rim: a child lifts a fringed band end while a startled vendor leans back, hoop tilted.",
+      "Low-horizon abstract: broad maize and coral bands above a continuous calm indigo lower third; one small fringed coil rests centered.",
+      "Radial overhead view: loose fringed bands reweave into one round striped canopy while vendors share fruit bowls and set shuttle hooks down."
+    ]
+  },
+  {
     "id": "pack-20261227-160412",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-27T16:04:41Z",
