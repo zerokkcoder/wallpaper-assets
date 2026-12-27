@@ -2,6 +2,8 @@
   "name": "wallpapercat",
   "compatibility_date": "2026-12-16",
   "compatibility_flags": ["nodejs_compat"],
+  "keep_vars": true,
+  "vars": { "GA4_MEASUREMENT_ID": "G-1VTT9RHCT3" },
   "main": "src/worker.ts",
   "assets": {
     "directory": "./dist",
