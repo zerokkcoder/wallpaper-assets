@@ -1,5 +1,70 @@
 [
   {
+    "id": "pack-20261227-160412",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-27T16:04:41Z",
+    "theme_zh": "石子喂铃",
+    "title_en": "Pebbles Feed the Bells",
+    "description_en": "A bright, flat-ink wallpaper series follows a flock of woodpecker cobblers whose repaired shoes carry brass sole bells that must be quieted with pebbles. Bold outlines and opaque cream, teal, brick-red and mustard shapes keep each vertical panel calm above and playfully precise below.",
+    "tags": [
+      "ethiopian manuscript line art",
+      "woodpecker cobbler illustration",
+      "brass bell pebble story",
+      "flat ink folk illustration",
+      "quirky everyday creature scene",
+      "bright matte vertical wallpaper"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "brick-crested woodpecker cobblers",
+        "brass sole bells",
+        "gray pebbles",
+        "mustard stitch seams"
+      ],
+      "colors": [
+        "black",
+        "gray",
+        "cream",
+        "red",
+        "yellow",
+        "teal"
+      ],
+      "primary_keyword": "bright matte vertical wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_0XQz056IDmqdhVAJh8lJK2",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261227-160412_sample_1080.jpg",
+    "preview_descriptions": [
+      "A brick-crested woodpecker in a mustard apron hammers a brass bell into a shoe sole; two quiet finished shoes wait beside a pebble dish.",
+      "One mended shoe rests at pickup while a small hand drops a gray pebble into its brass sole bell; open cream space surrounds them.",
+      "An unfed brass sole bell rings wildly in the lane; six woodpeckers swoop down and peck the mustard stitches open while its owner waves a pebble.",
+      "A girl offers a coral button instead of a pebble; the brass sole bell swallows it, changes tune, and six woodpeckers stop pecking to bow.",
+      "Inside the shoe's open heel, a woodpecker beak stitches mustard thread around a tiny brass bell beside three gray pebbles in a thimble.",
+      "The whole cream-and-teal cobbler lane spreads out: woodpeckers stitch on the front bench while customers queue with pebbles and shelves hold quiet finished shoes.",
+      "A round orange cat guards the pebble dish while a ringing shoe shakes on the counter and three woodpeckers cock their heads, waiting for silence.",
+      "A quiet mended shoe and pebble dish rest on a low ledge beneath a sleeping woodpecker; cream wall above, uninterrupted sand and teal bands below.",
+      "At closing, woodpeckers stack received gray pebbles into a knee-high spiral wall and crown it with one coral button; quiet mended shoes line the stall front."
+    ]
+  },
+  {
     "id": "pack-20261227-135245",
     "created_at": "2026-12-27T06:23:20Z",
     "theme_zh": "纸伞慢慢龟",
