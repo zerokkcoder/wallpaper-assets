@@ -5,7 +5,9 @@ import catalog from "../../catalog.json";
 import { parseCatalog } from "./lib/catalog";
 import { renderCheckoutPage } from "./lib/checkout-page";
 
-interface Env {
+import { attribution, measure, type MetricsEnv } from "./lib/measurement";
+
+interface Env extends MetricsEnv {
   WAFFO_MERCHANT_ID?: string;
   WAFFO_PRIVATE_KEY?: string;
   WAFFO_LIVE_PRIVATE_KEY?: string;
@@ -15,6 +17,7 @@ interface Env {
 }
 
 interface Checkout {
+  analytics?: ReturnType<typeof attribution>;
   token: string;
   packId: string;
   productId: string;
@@ -43,7 +46,7 @@ export class WaffoOrder extends DurableObject<Env> {
 
   async complete(eventId: string, orderId: string, currency: string, environment: Checkout["environment"],
     productId?: string, chargedAmount?: string) {
-    return this.ctx.storage.transaction(async (transaction) => {
+    const result = await this.ctx.storage.transaction(async (transaction) => {
       const checkout = await transaction.get<Checkout>("checkout");
       if (!checkout || (checkout.environment ?? "test") !== environment ||
           checkout.currency !== currency || (productId && checkout.productId !== productId)) {
@@ -52,8 +55,15 @@ export class WaffoOrder extends DurableObject<Env> {
       if (await transaction.get("order")) return "duplicate";
       const total = typeof chargedAmount === "string" ? { amount: chargedAmount, currency } : undefined;
       await transaction.put<CompletedOrder>("order", { eventId, orderId, total });
-      return "received";
+      return checkout;
     });
+    if (typeof result === "string") return result;
+    if (environment === "prod" && chargedAmount) {
+      this.ctx.waitUntil(measure(this.env, result.analytics, result.packId, {
+        orderId, total: { amount: chargedAmount, currency },
+      }));
+    }
+    return "received";
   }
 
   async status(token: string) {
@@ -187,6 +197,7 @@ async function startCheckout(request: Request, url: URL, env: Env) {
     const checkoutUrl = new URL(session.checkoutUrl);
     if (checkoutUrl.protocol !== "https:") throw new Error("Invalid checkout URL");
     await env.ORDERS.getByName(id).start({
+      analytics: attribution(request.headers.get("Cookie") ?? ""),
       token, packId: pack.id, productId: pack.waffo_product_id, currency: pack.currency, environment,
     });
     return new Response(null, {
@@ -232,7 +243,7 @@ async function webhook(request: Request, env: Env, publicKey?: string) {
   return new Response(null, { status: 204 });
 }
 
-async function returnFromCheckout(request: Request, url: URL, env: Env) {
+async function returnFromCheckout(request: Request, url: URL, env: Env, ctx: ExecutionContext) {
   if (request.method !== "GET") return reply("Method not allowed", 405);
   const id = url.searchParams.get("id") ?? "";
   if (!checkoutIdPattern.test(id)) return reply("Checkout not found", 404);
@@ -256,6 +267,7 @@ async function returnFromCheckout(request: Request, url: URL, env: Env) {
     if (!downloadUrl) {
       return reply("Download is currently unavailable. Contact huanggz0315@gmail.com with your order ID.", 404);
     }
+    if (environment === "prod") ctx.waitUntil(measure(env, attribution(request.headers.get("Cookie") ?? ""), packId));
     return new Response(null, {
       status: 303,
       headers: { ...privateHeaders, Location: downloadUrl },
@@ -275,13 +287,13 @@ async function returnFromCheckout(request: Request, url: URL, env: Env) {
 }
 
 export default {
-  async fetch(request: Request, env: Env) {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
     const url = new URL(request.url);
     if (url.pathname === checkoutPath) return startCheckout(request, url, env);
     if (url.pathname === `${checkoutPath}/purchase`) return purchaseStatus(request, url, env);
     if (url.pathname === `${checkoutPath}/orders`) return listOrders(request, env);
     if (url.pathname === `${checkoutPath}/return` || url.pathname === `${checkoutPath}/download`) {
-      return returnFromCheckout(request, url, env);
+      return returnFromCheckout(request, url, env, ctx);
     }
     if (url.pathname === "/api/webhooks/waffo") return webhook(request, env);
     if (url.pathname === "/api/webhooks/waffo-local") {
