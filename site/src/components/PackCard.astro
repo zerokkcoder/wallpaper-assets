@@ -10,7 +10,7 @@ interface Props {
 const { pack, eager = false } = Astro.props;
 const art = artwork(pack);
 ---
-<a data-card={pack.id} class="pack-card" href={`/packs/${encodeURIComponent(pack.id)}/`}>
+<a class="pack-card" href={`/packs/${encodeURIComponent(pack.id)}/`}>
   <div class="pack-cover">
     <img
       src={art?.src ?? pack.preview_urls[0] ?? pack.cover_url}

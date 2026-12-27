@@ -97,7 +97,7 @@ const structuredData = buyUrl && pack.waffo_environment === "prod" &&
         )}
       </div>
       {pack.sample_url && import.meta.env.PUBLIC_SAMPLE_MODE !== "off" && (
-        <a class="free-sample" href={pack.sample_url} hidden={import.meta.env.PUBLIC_SAMPLE_MODE === "experiment"} data-sample>
+        <a class="free-sample" href={pack.sample_url}>
           <img src={pack.sample_url} width="45" height="80" loading="lazy"
             alt={pack.preview_descriptions?.[0] || `${pack.title_en} phone wallpaper`} />
           <span>Download free sample · 1080p<br/><small>One wallpaper from this set · JPG</small></span>

@@ -19,7 +19,6 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    {import.meta.env.PUBLIC_GSC_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GSC_VERIFICATION} />}
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -62,30 +61,11 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
         <a href="/refunds/">Refund and Cancellation Policy</a>
         <a href={supportContact.href}>Contact</a>
       </nav>
-      {import.meta.env.PUBLIC_GA4_MEASUREMENT_ID && !noindex && (
-        <div class="site-width">
-          <button type="button" id="analytics-settings">Analytics settings</button>
-          <aside hidden id="analytics-choice">
-            <p>Allow Google Analytics cookies to measure gallery use and purchases? <a href="/privacy/">Privacy details</a></p>
-            <button type="button" value="yes">Allow</button>
-            <button type="button" value="no">Decline</button>
-          </aside>
-        </div>
-      )}
     </footer>
-    <script src="../lib/analytics.ts"></script>
   </body>
 </html>
 
 <style is:global>
-  #analytics-choice {
-    position: fixed; inset: auto 1rem 1rem; z-index: 100;
-    background: var(--paper); color: var(--ink); padding: 1rem;
-    max-width: 30rem; border: 1px solid var(--line); border-radius: 1rem;
-  }
-  #analytics-choice button, #analytics-settings {
-    margin: .5rem .3rem; padding: .55rem; cursor: pointer;
-  }
   :root {
     color-scheme: light;
     --paper: #faf7ef;

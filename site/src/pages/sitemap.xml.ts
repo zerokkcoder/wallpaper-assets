@@ -17,7 +17,7 @@ export const GET: APIRoute = ({ site }) => {
       .map((pack) => {
         const loc = new URL(`/packs/${encodeURIComponent(pack.id)}/`, site);
         const images = [...new Set([pack.cover_url, ...pack.preview_urls,
-          ...(import.meta.env.PUBLIC_SAMPLE_MODE !== "off" && import.meta.env.PUBLIC_SAMPLE_MODE !== "experiment" && pack.sample_url ? [pack.sample_url] : [])])]
+          ...(import.meta.env.PUBLIC_SAMPLE_MODE !== "off" && pack.sample_url ? [pack.sample_url] : [])])]
           .flatMap((image) => {
             const url = URL.parse(image, site);
             if (!url || !["https:", "http:"].includes(url.protocol)) return [];

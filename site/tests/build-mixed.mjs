@@ -22,7 +22,7 @@ try {
   symlinkSync(resolve("node_modules"),join(site,"node_modules"),"junction");
   writeFileSync(join(dir,"catalog.json"),JSON.stringify(items));
   execFileSync(process.execPath,[resolve("node_modules/astro/bin/astro.mjs"),"build"],{
-    cwd:site, env:{...process.env,PUBLIC_SAMPLE_MODE:"all",PUBLIC_GA4_MEASUREMENT_ID:"G-TEST",PUBLIC_GSC_VERIFICATION:"fixture"}
+    cwd:site, env:{...process.env,PUBLIC_SAMPLE_MODE:"all"}
   });
   const read=path=>readFileSync(join(site,"dist",path),"utf8");
   const map=read("sitemap.xml");
@@ -32,7 +32,7 @@ try {
   for(const item of items){
     const page=read("packs/"+item.id+"/index.html");
     assert.equal(page.includes("Download free sample"),!!item.sample_url);
-    assert.ok(page.includes("google-site-verification") && page.includes("analytics-choice"));
+    assert.doesNotMatch(page, /google-site-verification|googletagmanager|analytics-choice/);
     assert.ok(page.includes("/api/checkout/waffo?pack="+item.id));
     for(const [i,url] of item.preview_urls.entries()){
       assert.ok(page.includes(url) && map.includes(url));
