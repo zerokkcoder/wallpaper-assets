@@ -1,5 +1,71 @@
 [
   {
+    "id": "pack-20261228-201612",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-28T20:16:50Z",
+    "theme_zh": "刺票生根",
+    "title_en": "Spine Tickets Take Root",
+    "description_en": "Nine full-bleed relief-print wallpapers follow prickly-pear crossing guards whose spine tickets root into tomorrow's lane dividers. The bright limited-palette series turns a school crossing into a visible civic system for all-ages, low-distraction wallpapers.",
+    "tags": [
+      "mexican broadside relief print",
+      "prickly pear crossing guard",
+      "spine ticket lane divider",
+      "all ages phone wallpaper",
+      "limited palette editorial illustration",
+      "playful civic system art"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "prickly-pear crossing guard",
+        "octagonal spine ticket",
+        "striped crossing paddle",
+        "sprouting lane divider"
+      ],
+      "colors": [
+        "black",
+        "cream",
+        "red",
+        "yellow",
+        "green",
+        "teal",
+        "coral"
+      ],
+      "primary_keyword": "all ages phone wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_05VplvVAbJuPDVKhOKmJHD",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-201612_sample_1080.jpg",
+    "preview_descriptions": [
+      "Straw-visor cactus guard raises striped paddle before a marigold bus; one octagonal spine ticket roots by the zebra stripes under a calm cream top.",
+      "One rooted octagonal spine ticket and a single zebra stripe cross open cream paper, with a tiny detached cactus-pad silhouette near the calm top.",
+      "Newly rooted spine dividers sprout across the school crossing, forcing the marigold bus into a detour while children bunch along the curb and one guard scratches its head.",
+      "When the final bell rings, every rooted spine ticket flips sideways into a low bench; children sit in rows as the cactus guard fans them.",
+      "A cactus pad presses an octagonal spine ticket into cracked yellow curb paint, concentric black hatching circling a small green sap bead.",
+      "The whole crossing and rows of sprouting spine dividers redirect a marigold bus and children beneath a quiet cream sky, low flat teal bands below.",
+      "A schoolchild in a coral poncho crouches with a wooden ruler beside a fresh spine divider, while the straw-visor cactus guard bends one pad to watch.",
+      "One small straw-visor cactus guard, two rooted octagonal tickets, wide cream paper, and continuous calm teal and marigold bands filling the lower third.",
+      "Through the school-gate arch, rows of rooted spine dividers fan toward children; the cactus guard hangs up its straw visor and waves both pads."
+    ]
+  },
+  {
     "id": "pack-20261228-170328",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-28T17:04:08Z",
