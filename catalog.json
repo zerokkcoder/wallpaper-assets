@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20261228-120104",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-28T12:01:29Z",
+    "theme_zh": "日落折松成阶",
+    "title_en": "Sunset Folds the Pines into Steps",
+    "description_en": "A nine-frame matte low-poly series where sunset pines fold into staircases, footsteps flip steps into benches, and rolling pinecones refold benches into new pines. Designed as bright, calm vertical wallpapers with quiet cream tops and continuous lower color bands.",
+    "tags": [
+      "low poly mountain wallpaper",
+      "sunset pine tree art",
+      "folding staircase illustration",
+      "matte 3d phone background",
+      "pinecone bench flip",
+      "bright calm vertical wallpaper"
+    ],
+    "seo": {
+      "category": "nature",
+      "subjects": [
+        "triangular pine steps",
+        "flip-up wooden bench",
+        "rolling pinecones",
+        "quiet cream sky"
+      ],
+      "colors": [
+        "cream",
+        "green",
+        "teal"
+      ],
+      "primary_keyword": "low poly mountain wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_3igvZSlXugfbrGfMW0EuAU",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-120104_sample_1080.jpg",
+    "preview_descriptions": [
+      "A tiered pine bends triangular layers into a diagonal staircase; a walker climbs while one pressed step flips into a wooden bench under a quiet cream sky.",
+      "One small pine unfolds three triangular steps across open cream space; a single pinecone waits below, calm and uncluttered.",
+      "A rolling pinecone bumps a finished bench; the bench refolds into a small pine as a walker watches under calm cream sky.",
+      "At final sun ray, a child stamps one step; benches spring upright into pines around her in a radial ring on quiet cream slope.",
+      "Close view through triangular pine tiers: a wooden bench slat flips into a faceted trunk step, pinecone wedged in the hinge.",
+      "Whole terraced slope at sunset: rows of pines fold into zigzag stairs, tiny walkers and rolling pinecones pass flipped benches under calm cream sky.",
+      "A child pauses mid-step as a bench flips upright into a pine behind her; pinecones gather at her shoes along the vertical path.",
+      "Clean low-poly ridge edge with three pine-step silhouettes and two pinecones above; a broad continuous teal band fills the lower third.",
+      "At sunrise the last pine refolds completely; a walker returns a pinecone, benches become needles, and the centered path closes under cream sky."
+    ]
+  },
+  {
     "id": "pack-20261228-070649",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-28T07:07:28Z",
