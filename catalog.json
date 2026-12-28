@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261228-070649",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-28T07:07:28Z",
+    "theme_zh": "一针收大扣",
+    "title_en": "One Stitch Shrinks the Button",
+    "description_en": "A bright constructivist cut-paper wallpaper series where a child's red thread turns loose black buttons into rolling giants, and one huge stitch shrinks them while sewing red seams into the street. The matte black, ivory, vermilion and mustard shapes keep every tall frame lively and clear.",
+    "tags": [
+      "black button collage",
+      "constructivist phone wallpaper",
+      "red thread illustration",
+      "cut paper street scene",
+      "absurd everyday object",
+      "vertical art wallpaper"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "four-hole black button",
+        "red thread spool",
+        "brass sewing needle",
+        "cut-paper coat pattern"
+      ],
+      "colors": [
+        "black",
+        "red",
+        "yellow",
+        "teal"
+      ],
+      "primary_keyword": "constructivist phone wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_5rTrfvkskkwBXRPZ5s6NZm",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-070649_sample_1080.jpg",
+    "preview_descriptions": [
+      "Low three-quarter view: red-thread child sprints through cream garment lane while door-sized four-hole black button rolls after her, thread looping its rim.",
+      "Overhead: tiny red-thread child and spool stand beside one enormous black button, generous ivory blank paper, slanted mustard coat-pattern strip.",
+      "Runaway button plugs a narrow hatmaker doorway; hatmaker and two children on a ladder push a giant brass needle through its holes.",
+      "Low-horizon pavement view after one stitch: the door-sized black button snaps to palm size while its red seam straightens into a zebra crossing.",
+      "Macro through four square buttonholes: red thread winds around a huge brass needle tip while two small fingers steady the black rim.",
+      "Elevated panorama under blank ivory paper: seven swollen black buttons roll along looping red threads as children stitch beside pattern stalls.",
+      "Close on a bespectacled tailor lunging from a pattern stall, scissors raised, as a black button rolls past and red thread whips his apron.",
+      "Centered tabletop still life: nested black buttons, one swollen bowl-sized around a red spool, with calm ivory and pale-teal bands filling the bottom.",
+      "Vertical-axis finale: red-thread child stands on a pattern crate, calmly stitching a palm-sized black button while lane-length red seam settles into a crosswalk below."
+    ]
+  },
+  {
     "id": "pack-20261227-164825",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-27T16:48:59Z",
