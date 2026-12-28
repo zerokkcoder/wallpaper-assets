@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20261228-225130",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-28T22:51:52Z",
+    "theme_zh": "墨池起扣脚",
+    "title_en": "Ink Puddles Give the Buttons Feet",
+    "description_en": "A nine-panel ink-wash series in which ink puddles give giant four-hole buttons paper-pattern legs, and one red stitch folds them flat again. Designed as full-bleed vertical wallpaper with calm ivory tops and a quiet lower band.",
+    "tags": [
+      "ink wash wallpaper",
+      "sewing button illustration",
+      "red thread child art",
+      "cut paper garment lane",
+      "walking button fantasy",
+      "vertical mobile background"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "ink-puddle needle dip",
+        "paper-pattern button legs",
+        "fitting-table measuring tape",
+        "folded hem stitch"
+      ],
+      "colors": [
+        "black",
+        "grey",
+        "red"
+      ],
+      "primary_keyword": "ink wash wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_19kVF3RVIuuJsXIJc9tyLC",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261228-225130_sample_1080.jpg",
+    "preview_descriptions": [
+      "Low view along the cream lane, quiet ivory top; the red-thread child dips a brass needle into a black ink pool as the nearest door-sized button lifts four paper-pattern legs.",
+      "Single giant four-hole button isolated in bare ivory space; four cut-paper legs mid-step and a small black ink puddle trailing behind, all clear of edges.",
+      "At a narrow button stall, walking giant buttons crowd the paper-pattern awning; four legs tangle measuring tapes while the child pulls red thread from a doorway.",
+      "High-horizon view across the lane; the child knots red thread and each walking button folds four paper legs flat into a coat pattern, clearing the walkway.",
+      "Macro of one black button; a red stitch crosses four holes arranged as spokes, each rimmed by folded paper-leg creases, with a black ink pool below.",
+      "Low-horizon overview of the whole sunlit garment lane; rows of giant buttons step from ink pools toward fitting tables under paper-pattern awnings, child threading between.",
+      "Edge-led close-up of a button-stall tailor leaning out, measuring tape pulled taut toward a striding button, red thread tugging the awning corner.",
+      "Calm vertical-axis study; a single four-hole button rests above a small ink pool, four paper legs half-folded; lower third is a continuous pale ochre band.",
+      "Centered finale in sunlit lane; the child sews one long red hem seam across pavement, flat buttons stacked beside folded paper legs, calm ivory top quarter."
+    ]
+  },
+  {
     "id": "pack-20261228-201612",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-28T20:16:50Z",
