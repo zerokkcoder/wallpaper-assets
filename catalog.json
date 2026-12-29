@@ -1,5 +1,66 @@
 [
   {
+    "id": "pack-20261229-172930",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-29T17:30:17Z",
+    "theme_zh": "橡皮公交改道",
+    "title_en": "Eraser Buses Reroute the Line",
+    "description_en": "A bright nine-image vector-arcade series where eraser buses reroute a graphite road on a drafting table. Designed as full-bleed vertical wallpapers with clear, playful systems and calm lower color fields.",
+    "tags": [
+      "eraser bus wallpaper",
+      "vector arcade illustration",
+      "drafting table transit",
+      "pencil shavings characters",
+      "playful system art",
+      "bright minimal phone wallpaper"
+    ],
+    "seo": {
+      "category": "minimal",
+      "subjects": [
+        "route-numbered eraser bus",
+        "pencil-shaving passenger",
+        "graphite ribbon lane",
+        "ruler bus stop"
+      ],
+      "colors": [
+        "black",
+        "cream"
+      ],
+      "primary_keyword": "eraser bus wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_4Fhkbv9YF8a3jXedKFsa1i",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-172930_sample_1080.jpg",
+    "preview_descriptions": [
+      "A route-numbered eraser bus waits at a tangerine ruler stop while pencil-shavings board; centered side elevation below a plain pale upper quarter.",
+      "A lone eraser bus follows one ultramarine graphite lane from lower left toward a tangerine stop beneath a vast plain upper field.",
+      "A bus over-rubs a wrong answer; extruded graphite ribbons spiral into a loop, sending three buses around a ruler roundabout under an open pale top.",
+      "A clean eraser patch deletes the tangerine stop behind a departing bus; the route doubles back while shaving passengers hold a dashed detour below a plain top.",
+      "Macro of a numbered bus top and graphite crumbs; a ruler-edge frame encloses tiny shaving passengers, with a plain chartreuse upper quarter.",
+      "High-horizon panorama of the drafting-table bus depot: eraser buses thread zigzag graphite routes through sharpener toll gates toward ruler stops below a plain pale top.",
+      "A pencil-shaving passenger leans from an eraser bus window, ticket raised, as the erased stop vanishes behind; a plain pale top offsets the vertical axis.",
+      "One small eraser bus parked beside a tangerine ruler stop in the lower third; continuous pale chartreuse blocks and an open quiet upper quarter dominate.",
+      "Layered finale: every eraser bus presses its rubber edge to the looping graphite mistake, smoothing one straight ultramarine route while shaving passengers cheer beneath a plain pale top."
+    ]
+  },
+  {
     "id": "pack-20261229-151936",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-29T15:20:11Z",
