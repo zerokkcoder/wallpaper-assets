@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261229-201658",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-29T20:17:43Z",
+    "theme_zh": "云盖封壶",
+    "title_en": "Cloud Lids Seal the Teapots",
+    "description_en": "Nine vertical matte ink-wash wallpapers follow red enamel kettles on a rainwashed hilltop tea lane, where pressing an empty cup into a saucer cloud makes a white lid and careless lifting sends tea trays drifting like boats. Quiet upper space and calm lower bands keep every scene easy to live with.",
+    "tags": [
+      "matte ink wash wallpaper",
+      "red enamel kettle art",
+      "cloud tea still life",
+      "zen tea terrace",
+      "quiet vertical wallpaper",
+      "whimsical everyday magic"
+    ],
+    "seo": {
+      "category": "minimal",
+      "subjects": [
+        "red enamel kettle",
+        "white cloud lid",
+        "drifting tea tray",
+        "rainwashed stone counter"
+      ],
+      "colors": [
+        "white",
+        "grey",
+        "cream",
+        "red"
+      ],
+      "primary_keyword": "matte ink wash wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_3zvjf7jymCqrnVj4PXKu3Q",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261229-201658_sample_1080.jpg",
+    "preview_descriptions": [
+      "Front view: red enamel kettle on rainwashed stone counter, steam curling down to a cup cloud; two hands press an upside-down cup into a white lid, centered on vertical axis.",
+      "Top-down close view: three white cloud lids sit on pale saucers in a tidy row, a small red kettle spout points toward them, broad stone-colored negative space around.",
+      "Oblique medium view: a lifted white lid releases a steam trail; a shallow tray of teacups drifts like a boat across the rainwashed lane while a server chases with a red kettle.",
+      "Side wide view: an indigo-apron server sets a red kettle on the drifting tray; its whistle curls beneath the cups and snaps the runaway cloud lid back onto the stone counter.",
+      "Macro view through a cream cup handle: underside of a pressed cloud lid shows scalloped rim and pine-needle steam grooves, framed by red kettle rim and rainwashed stone beyond.",
+      "High wide view over the tea lane: rows of red kettles whistle at low stone stalls, servers press white lids onto teapots, loose trays glide in file; layered hills sit low behind, quiet cream sky fills the top.",
+      "Close low-angle view: a child in mustard apron cups both hands around a floating cloud lid; radial steam lines spread outward as nearby adults pause mid-pour, red kettle spouts pointing inward.",
+      "Quiet centered close view: one white cloud lid on a single saucer sits just above a broad uninterrupted cream-stone band filling the lower third; a red kettle handle arcs above.",
+      "Edge-led wide view: tea-lane workers carry lidded teapots up a narrow stone path; behind them one empty saucer waits as a red kettle begins a fresh cloud whistle, clear sky above."
+    ]
+  },
+  {
     "id": "pack-20261229-172930",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-29T17:30:17Z",
