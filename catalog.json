@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20261230-110113",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-30T11:01:50Z",
+    "theme_zh": "暮色收板鱼",
+    "title_en": "Dusk Reels In the Plank-Fish",
+    "description_en": "Nine vertical mineral-pigment scenes show loose pier planks swimming as flatfish at dusk and being roped back into a walkway. Matte ochre, cinnabar and teal keep the absurd dockyard cycle bright and calm for everyday wallpaper.",
+    "tags": [
+      "mineral mural wallpaper",
+      "dusk pier illustration",
+      "flatfish transformation",
+      "ochre teal dock",
+      "weird seaside scene",
+      "matte textured phone background"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "ochre plank-flatfish",
+        "rope-baited hook",
+        "cinnabar spool basket",
+        "round cinnabar-aproned dockhand"
+      ],
+      "colors": [
+        "white",
+        "red",
+        "teal"
+      ],
+      "primary_keyword": "mineral mural wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_3uUesrTQvoc2hcy4Qrb6Jh",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-110113_sample_1080.jpg",
+    "preview_descriptions": [
+      "Medium view from dock edge: an ochre plank-flatfish leaps from a walkway gap toward a rope-baited hook, cinnabar spool basket below; open ochre sky above.",
+      "Close overhead on one flatfish-shaped gap in the pier, a taut rope hook entering from lower right; broad empty ochre plaster above and calm teal water below.",
+      "Wide layered view: under a cargo crate, a school of plank-flatfish wedges the ferry basket sideways while a round dockhand bails teal water; open dusk sky above.",
+      "Medium vertical composition: a landed flatfish stands upright on its tail between two dockhands, refusing to flatten; rope hooks cross at its waist, open ochre sky above.",
+      "Macro through a square gap between planks: wood grain and fish scales merge along a flatfish flank; cinnabar rope knot hooks its tail, empty ochre plaster above.",
+      "High-horizon panorama: a row of dockhands hauls leaping plank-flatfish across the broad foreground pier, while a narrow plain ochre sky and malachite sea band run above.",
+      "Close reaction: a round cinnabar-aproned dockhand lifts a rope-baited hook as a plank-flatfish flops into the spool basket; concentric rope coils radiate below a plain ochre top.",
+      "Abstract low-horizon composition: one small flatfish silhouette and one rope arc above three broad, continuous malachite, ochre and cinnabar bands in lower third; pale empty top.",
+      "Edge-led finale: completed walkway loops around a shallow tide pool where one plank-flatfish circles with rope in mouth; dockhands wave from inner planks, open ochre sky."
+    ]
+  },
+  {
     "id": "pack-20261230-065854",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-30T06:59:13Z",
