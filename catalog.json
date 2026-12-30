@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261230-065854",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-30T06:59:13Z",
+    "theme_zh": "星饼换尺",
+    "title_en": "Star Cookies Swap the Scale",
+    "description_en": "A nine-image woodcut series set on a starry rooftop bakery, where pressing a star cookie onto a giant telescope shrinks a sky star and stretches a red-handled rolling pin across the roofs. Bright opaque cobalt, oat cream, saffron and tomato shapes keep the upper field open and the lower bands calm for phone wallpaper use.",
+    "tags": [
+      "starry night woodcut wallpaper",
+      "star cookie bakery art",
+      "limited palette print",
+      "whimsical rooftop illustration",
+      "giant rolling pin story",
+      "original surreal woodblock"
+    ],
+    "seo": {
+      "category": "dark",
+      "subjects": [
+        "five-point star cookie",
+        "giant brass telescope lens",
+        "red-handled rolling pin",
+        "rooftop bread cart"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "yellow",
+        "blue"
+      ],
+      "primary_keyword": "starry night woodcut wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_1Q0u5nOh1TJyRzp50yDR6O",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-065854_sample_1080.jpg",
+    "preview_descriptions": [
+      "Diagonal view from tiled oven to giant brass telescope: the round baker presses a tiny star cookie on the lens; one sky star shrinks while the red-handled rolling pin lengthens.",
+      "A single tiny star cookie sits centered on the huge brass lens, one miniature oat-cream star nested inside, while the enlarged rolling pin crosses open cobalt space.",
+      "Low-horizon rooftop bread cart: the enlarged rolling pin flattens warm loaves into star-shaped cookies that spill over the cream parapet while the baker chases.",
+      "Mid-roll reversal along a vertical axis: the baker lifts the cookie from the lens, the rolling pin snaps back to hand size, and one oat-cream star rises upward.",
+      "Macro frame inside the round telescope lens: a carved five-point cookie beside one miniature cream star, with visible knife marks and slightly offset saffron registration.",
+      "High-horizon panorama across the hillside bakery district: a giant rolling pin spans three tiled roofs, the brass telescope points upward, and neighbors lean from windows with bread trays.",
+      "Edge-led close view: a rooftop pigeon perches on the giant rolling-pin handle carrying a tiny star cookie while a neighbor shields stacked bread trays below.",
+      "Quiet rows of five-point star cookies cool on a broad uninterrupted oat-cream counter; a small brass telescope and open cobalt sky sit above.",
+      "Centered rooftop conclusion: the baker lifts the last star cookie clear of the telescope, the red-handled rolling pin is hand-sized again, and neighbors share a tray below."
+    ]
+  },
+  {
     "id": "pack-20261229-201658",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-29T20:17:43Z",
