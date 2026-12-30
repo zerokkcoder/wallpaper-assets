@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20261230-172320",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-30T17:23:39Z",
+    "theme_zh": "蟹钳裁巷",
+    "title_en": "The Crab Tailor Snips the Alley Open",
+    "description_en": "A nine-image all-ages wallpaper series in which a scissor-clawed crab tailor cuts one continuous red sheet into coats, kites and working doorways, while dropped scraps become apprentice crabs. Bright vermilion and warm cream paper-cut shapes keep each scene clear, playful and calm for phone wallpapers.",
+    "tags": [
+      "chinese paper-cut wallpaper",
+      "crab tailor illustration",
+      "vermilion cream papercut",
+      "all ages phone wallpaper",
+      "surreal daily craft scene",
+      "continuous cut silhouette"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "scissor-clawed crab tailor",
+        "white cut doorway",
+        "linked paper coats",
+        "dropped red scrap apprentice"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "blue"
+      ],
+      "primary_keyword": "chinese paper-cut wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_5OcgoTHpumTGWcpBOaSJgD",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-172320_sample_1080.jpg",
+    "preview_descriptions": [
+      "Low-angle view of a round vermilion crab tailor cutting a continuous sheet; linked coat-and-kite chain curls toward white doorways, quiet cream top, flat lower bands.",
+      "Single red paper strip crosses a broad cream field; one crisp white doorway opens as a tiny frog in paper coat steps through, held clear of edges.",
+      "Overcut paper awning releases linked coats through many fresh doorways while dropped red scraps unfold into eager apprentice crabs with tiny scissors beneath a quiet cream top.",
+      "Seen from above, a circular paper loop radiates doorways around the crab below a quiet cream top; one closed snip flips the white opening outward and slides the stall through.",
+      "Macro view through one crisp doorway: paper fibers fringe the red edge, scissor claw and crab eye hover behind tiny coat hooks, under a quiet cream top.",
+      "High-horizon panorama of a red paper alley: linked coats and kites arc between cut doorways, many crab tailors snip, frog customers cross white openings.",
+      "Centered close view: round red crab tailor pauses while one dropped scrap unfolds into a waving apprentice crab; a frog customer lifts a freshly cut coat.",
+      "Quiet medium strip of red paper with three simple white doorway cuts and tiny linked coat silhouettes; large cream field above, smooth flat vermilion and cream blocks in lower third.",
+      "Vertical-axis finale: the linked cut chain loops the alley and returns as a red paper street; crabs, coats and frog customers step through one central doorway."
+    ]
+  },
+  {
     "id": "pack-20261230-143723",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-30T14:37:49Z",
