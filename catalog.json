@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261230-143723",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-30T14:37:49Z",
+    "theme_zh": "雪屋借耳",
+    "title_en": "Snow Cabins Borrow Hare Ears",
+    "description_en": "Nine vertical manga wallpaper scenes follow an orange-mittened child through a snowfield cabin lane where chimney-top crossed skis read as hare ears or roof sleds. Black-and-white screentone, cobalt sky and cream snow keep the absurd relay bright and clear for all-ages wallpapers.",
+    "tags": [
+      "winter cabin wallpaper",
+      "manga screentone illustration",
+      "hare ears skis",
+      "snowfield cabin lane",
+      "black and white winter art",
+      "all ages phone wallpaper"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "chimney-top ski x",
+        "hare-ear silhouette",
+        "roof sled",
+        "orange mitten latch"
+      ],
+      "colors": [
+        "black",
+        "white",
+        "cream",
+        "orange"
+      ],
+      "primary_keyword": "winter cabin wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_34KfvxJ5NJXOjg3ajnUhhl",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261230-143723_sample_1080.jpg",
+    "preview_descriptions": [
+      "Low view along snow lane: three chimneys wear crossed-ski hare ears; foreground orange-mittened child flips one binding as cobalt sky opens above.",
+      "One tiny cream cabin sits lower right, its chimney ski X forming two hare ears; vast pale sky and smooth snow leave generous empty space.",
+      "Loaded roof sled slides from middle roof onto a neighbor's snow cap while foreground child ducks; flattened hare ears and stacked cabins layer behind.",
+      "Noon sun throws each ski-hare shadow onto a lower roof; the stretched X reads as sled runners pulling snow caps sideways across timber.",
+      "Macro of a carved wooden binding and orange mitten; crossed ski tips above read exactly as hare ears over a round snow-capped chimney pot.",
+      "Panorama under broad cobalt sky: five cabin roofs repeat chimney ski hares while one sled cuts a pale trail across snowbanks.",
+      "Close on a round-faced neighbor at the left third, eyes following a hare-ear X roof-hop; thick mittens clutch a fallen snow cap.",
+      "Quiet low-horizon cabin with two ski-tip hare ears under open sky; continuous cream snowbank fills lower third in calm flat blocks.",
+      "High circular view: chimney ski-hare ears ring inward as orange-mittened child pulls one roof sled, gathering all snow caps into a central mound."
+    ]
+  },
+  {
     "id": "pack-20261230-110113",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-30T11:01:50Z",
