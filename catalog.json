@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261231-172737",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-31T17:28:01Z",
+    "theme_zh": "拉链街推房一格",
+    "title_en": "Zipper Street Slides the Houses One Cell",
+    "description_en": "A matte De Stijl-inspired zipper-town where black street seams slide entire rows of primary-colored houses one cell whenever a yellow tab is pulled. Nine vertical scenes follow a round ivory zipper warden, hopping residents and a caught chair, designed as bright, uncluttered phone wallpapers.",
+    "tags": [
+      "de stijl wallpaper",
+      "primary color geometric art",
+      "matte flat illustration",
+      "zipper street city",
+      "orthogonal grid pattern",
+      "minimal phone wallpaper"
+    ],
+    "seo": {
+      "category": "minimal",
+      "subjects": [
+        "black zipper seam street",
+        "yellow pull-tab hook",
+        "red and blue house block",
+        "round ivory zipper warden"
+      ],
+      "colors": [
+        "black",
+        "red",
+        "yellow",
+        "blue"
+      ],
+      "primary_keyword": "de stijl wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_6QMQ1GvOGrt2UjFyLW8ZHV",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-172737_sample_1080.jpg",
+    "preview_descriptions": [
+      "Round ivory zipper warden pulls giant yellow tab along black seam; red and blue house blocks slide one cell while residents hop gaps.",
+      "Single black zipper line crosses quiet ivory field; tiny red house block, yellow tab, one resident steps across open tooth gap.",
+      "Close view of black zipper teeth nipping a blue chair leg; warden braces while neighbor lifts a potted plant under tilted red block.",
+      "Reverse pull: warden lifts yellow tab, black seam opens a fresh lane; red and blue houses hop backward, freeing the caught chair.",
+      "Macro of interlocking black zipper teeth framing a yellow tab label; a tiny red door key and blue tile wedge inside the seam.",
+      "Wide view of zipper-town grid: three black seam streets shifted at different offsets, yellow tabs, primary blocks and tiny hopping residents.",
+      "Small ivory resident with blue scarf grips a yellow pull-hook, centered as a red house block slides past on black zipper teeth.",
+      "Quiet ivory field above three broad flat lower bands of red, cobalt blue and yellow; a single black zipper line and yellow tab float mid-field.",
+      "Warden pulls one long yellow tab closing all houses into a neat primary strip; residents wave from open windows as a new black street unzips below."
+    ]
+  },
+  {
     "id": "pack-20261230-172320",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-30T17:23:39Z",
