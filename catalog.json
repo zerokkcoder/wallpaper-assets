@@ -1,5 +1,68 @@
 [
   {
+    "id": "pack-20261231-200434",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2026-12-31T20:05:13Z",
+    "theme_zh": "绳圈换身，板鱼成桥",
+    "title_en": "Rope Loops Swap Scales, Plank-Fish Become Piers",
+    "description_en": "A bright isometric pixel series follows round apron dockhands who shrink when winding rope spools while their hooked plank-flatfish grow into fish-shaped pier spans. The vertical full-bleed panels keep a calm upper quarter and steady lower color bands for wallpaper use.",
+    "tags": [
+      "isometric pixel art",
+      "plank flatfish pier",
+      "cinnabar spool dockhands",
+      "surreal ferry yard",
+      "matte retro palette",
+      "vertical wallpaper series"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "spool-sized apron crew",
+        "loop-tied scale swap",
+        "fish-shaped pier span",
+        "stacked cinnabar spool racks"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "green",
+        "navy"
+      ],
+      "primary_keyword": "vertical wallpaper series"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_7RgjfDgrE02jpMkzTCxYpj",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20261231-200434_sample_1080.jpg",
+    "preview_descriptions": [
+      "From high isometric view, a round dockhand winds rope on a cinnabar spool, shrinking beside a hooked plank-flatfish stretching into a full pier span.",
+      "Tiny apron dockhand balances on a spool rim while one long plank-flatfish pier cuts a clean diagonal across empty malachite grid.",
+      "Tiny crew rides a giant fish-shaped pier into stacked ferry crates, spilling cinnabar spools as the walkway noses onto malachite shallows.",
+      "A loosened rope loop pops open; the spool-sized dockhand snaps back to round size while the fish-pier shrinks into one wet plank.",
+      "Macro view of a cinnabar spool ridge, taut rope loop and pine-grain plank-flatfish edge; tiny boots rest beside scale marks.",
+      "High isometric panorama of the ochre ferry yard: many spool-sized crews wind loops while six plank-flatfish piers crisscross malachite water.",
+      "A round dockhand kneels as a spool-tall colleague climbs her apron; both watch a giant plank-flatfish pier pass at eye level.",
+      "Low-horizon view of one spool-sized dockhand seated on a cinnabar spool, watching two distant plank-flatfish piers above a broad flat malachite lower band.",
+      "Through a rope-loop arch, a tiny crew rides a finished fish-shaped pier seaward while a dockhand hooks the next plank into a leaping fish."
+    ]
+  },
+  {
     "id": "pack-20261231-172737",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-31T17:28:01Z",
