@@ -1,5 +1,70 @@
 [
   {
+    "id": "pack-20270101-174022",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2027-01-01T17:40:48Z",
+    "theme_zh": "折扇开闸",
+    "title_en": "Folding Fans Run the Sluice Gates",
+    "description_en": "A bright Rinpa-inspired gold-leaf wallpaper series in which folding fans work sluice gates and frog farmers haul folded blue water sashes across terraced paddies. The nine vertical scenes share matte mineral color, quiet upper space and calm lower bands for everyday phone use.",
+    "tags": [
+      "rinpa gold leaf wallpaper",
+      "folding fan sluice gate",
+      "frog farmer illustration",
+      "bright mineral palette",
+      "whimsical process series",
+      "vertical mobile wallpaper"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "lacquered folding-fan gatekeeper",
+        "bamboo-rib legs",
+        "indigo water sash",
+        "green frog farmer"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "green",
+        "blue",
+        "indigo",
+        "gold"
+      ],
+      "primary_keyword": "rinpa gold leaf wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_7SAAQYraYjSB0jUGkknx6h",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-174022_sample_1080.jpg",
+    "preview_descriptions": [
+      "A tall lacquered fan spreads on bamboo-rib legs, releasing one indigo water sash down stepped gold paddies while green frog farmers step aside.",
+      "A single closed vermilion fan stands on three bamboo-rib legs beside one folded indigo sash, isolated in open gold space.",
+      "On a lower terrace, a snapped-shut fan releases its folded sash too early; indigo water spills across two paddies, tipping frog farmers and lacquered bean baskets.",
+      "At noon one red-knotted fan opens backward; seven terraces flip from dry gold to green as stored indigo sashes rise into their channels.",
+      "Macro view of a fan rivet and vermilion knot pinching an indigo sash, a frog fingertip on a bamboo latch, gold panel seam crossing behind.",
+      "High-horizon panorama of seven fan gatekeepers spaced along gold terraces, each open fan feeding a stepped indigo channel between frog paths and buckets.",
+      "Close view of one frog farmer hugging two indigo sashes as a fan gate swings shut beside a tipped red bucket, neighbors hopping clear.",
+      "Low-horizon abstract composition: closed fan silhouettes rest on plain gold, one indigo sash crosses, lower third stays broad malachite and cream bands.",
+      "From above, all fan gatekeepers open around one round paddy, indigo channels radiating like a blue blossom while frog farmers hang red knots along the rim."
+    ]
+  },
+  {
     "id": "pack-20270101-113400",
     "release_tag": "wallpapers-0001",
     "created_at": "2027-01-01T11:34:24Z",
