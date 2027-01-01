@@ -1,5 +1,69 @@
 [
   {
+    "id": "pack-20270101-072349",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2027-01-01T07:24:06Z",
+    "theme_zh": "蓝泡孵镜",
+    "title_en": "Blue Bubbles Hatch Spectacles",
+    "description_en": "A bright nine-panel phone wallpaper series set in a sunlit blue-glass nursery, where coral-wand bubbles harden into round spectacles and magnify a single raindrop into a basin-sized splash. Frosted glass arcs, coral-pink caustics and calm cream bands keep each vertical scene airy and easy to read.",
+    "tags": [
+      "blue glass bubble",
+      "spectacles wallpaper",
+      "surreal glasshouse",
+      "coral bubble wand",
+      "bright blue illustration",
+      "whimsical phone wallpaper"
+    ],
+    "seo": {
+      "category": "abstract",
+      "subjects": [
+        "coral bubble wand",
+        "round blue spectacle",
+        "basin-sized raindrop",
+        "broad glasshouse leaf"
+      ],
+      "colors": [
+        "cream",
+        "green",
+        "blue",
+        "pink",
+        "coral"
+      ],
+      "primary_keyword": "spectacles wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_2l2lRWOtHO443SYFIYVtuM",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270101-072349_sample_1080.jpg",
+    "preview_descriptions": [
+      "A broad leaf at center catches one large blue bubble pinching into round spectacles; coral wands fan outward beneath open pale sky and flat cream bands.",
+      "A small round spectacle on a coral wand frames a leaf-sized raindrop, with a tiny gardener and open pale field far below.",
+      "The tiny lemon-booted gardener tilts oversized spectacles as one raindrop swells into a basin-sized blue sheet, splashing diagonally across seed trays under open pale sky.",
+      "The lemon-booted gardener shakes the spectacles off; blue lenses unfold into bubbles that rise through overlapping leaf shelves under open pale sky.",
+      "Macro view through one round lens: a bubble knot pinches into a hinge as a coral wand tip sets it; pale frosted field remains open above.",
+      "Wide glasshouse nursery beneath open pale-blue sky: rows of broad leaves, coral wands and many blue bubbles hatching into spectacles above long cream floor bands.",
+      "A glasshouse frog on a leaf edge watches a basin-sized raindrop roll past; tiny lemon boots brace and coral wands lean below open pale sky.",
+      "Three tiny blue bubbles descend in a short vertical chain below open pale sky toward one folded spectacle and broad uninterrupted ice-blue and cream bands.",
+      "Centered lemon-booted gardener lifts a coral wand as released spectacles pop into blue bubbles above one freshly watered seedling and flat cream bands under open pale sky."
+    ]
+  },
+  {
     "id": "pack-20261231-200434",
     "release_tag": "wallpapers-0001",
     "created_at": "2026-12-31T20:05:13Z",
