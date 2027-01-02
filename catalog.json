@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20270102-104203",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2027-01-02T10:42:33Z",
+    "theme_zh": "龙鳞开阶",
+    "title_en": "Dragon Scales Unfold into Stair Terraces",
+    "description_en": "A bright Art Deco wallpaper series in which a jade dragon sheds scales that unfold into stepped emerald terraces; a mis-opened stair jams the arcade before a snout-tap refolds it and lifts a whole stall. Nine vertical panels share cream, jade, mint and selective gold.",
+    "tags": [
+      "green dragon wallpaper",
+      "art deco dragon illustration",
+      "emerald dragon scales",
+      "stepped terrace pattern",
+      "whimsical dragon arcade",
+      "matte green gold wallpaper"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "shed emerald scale",
+        "stepped green terrace",
+        "gold fan-ray arcade",
+        "brass tray mender"
+      ],
+      "colors": [
+        "cream",
+        "gold",
+        "coral"
+      ],
+      "primary_keyword": "green dragon wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_0MlrIuxurmE4y3bDXERtzf",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-104203_sample_1080.jpg",
+    "preview_descriptions": [
+      "Jade dragon centered on vertical axis sheds one emerald scale; it opens into a stepped terrace under gold fan rays, tiny menders climbing above cream ground.",
+      "One green scale in open cream field unfolds into four steps; a brass tray rests on step two beneath one gold arc.",
+      "An emerald scale unfolds upside-down into a too-tall staircase that jams the arcade; a mender hangs from the gold rail while stalls tilt.",
+      "Dragon snout presses a crooked terrace; layered emerald steps snap into one scale and hoist a green stall and its startled mender one floor.",
+      "Macro through a gold fan-ray frame: clawed hinge and riveted scale seam fold flat as two menders guide the last step.",
+      "Low panoramic arcade: the long jade dragon crosses many emerald terraces while menders carry brass trays between stepped stalls above flat cream ground.",
+      "A round green-aproned mender balances three brass trays on one shed scale, watching the dragon tail slide a neighboring terrace sideways.",
+      "Quiet cream upper field; low dragon tail curves above one closed jade scale, while continuous flat mint and gold bands fill the lower third.",
+      "Finished arcade: dragon curls atop stacked emerald terraces as the last shed scale opens into a shared roof-garden stair with menders and teacups."
+    ]
+  },
+  {
     "id": "pack-20270102-065400",
     "release_tag": "wallpapers-0001",
     "created_at": "2027-01-02T06:54:22Z",
