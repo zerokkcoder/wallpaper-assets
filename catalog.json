@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20270102-135920",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2027-01-02T13:59:45Z",
+    "theme_zh": "红手套冰豹翻橇",
+    "title_en": "Red Mitten Ice Seals Flip into Sleds",
+    "description_en": "A nine-panel winter wallpaper series in two-ink vermilion and ice-blue bitmap dithering, where red mitten pairs switch between seal and sled silhouettes on a bright frozen canal. Playful flips and tiny skater scenes are balanced by calm open color bands for everyday phone wallpaper use.",
+    "tags": [
+      "red mitten winter wallpaper",
+      "two ink bitmap illustration",
+      "winter ice red palette",
+      "pixel dithering canal",
+      "mitten seal sled flip",
+      "seasonal phone wallpaper set"
+    ],
+    "seo": {
+      "category": "illustration",
+      "subjects": [
+        "thumb-to-thumb red mitten pair",
+        "seal-shaped ice hole",
+        "two-runner mitten sled",
+        "cream parka skater"
+      ],
+      "colors": [
+        "cream",
+        "red",
+        "blue"
+      ],
+      "primary_keyword": "red mitten winter wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_5tWwE3jKnYRoqLdbOrhfbf",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-135920_sample_1080.jpg",
+    "preview_descriptions": [
+      "Top-down centered view: thumb-to-thumb red mittens read as a small seal on checker-dithered ice; a cream-parka skater crouches nearby, pale quiet top above.",
+      "Close-up on one red mitten cuff turned over; the same stepped outline reads as a tiny two-runner sled beside a seal-shaped hole, calm ice-blue negative space around.",
+      "Wide diagonal canal view: a mitten sled slides away, its tail leaving a seal-shaped ice hole that freezes into a red dither patch; skaters point from quay.",
+      "Layered side view: a lifted mitten pair flips a whole row of red seal silhouettes into sleds, while their ice holes line up into a red bridge.",
+      "Macro inside a seal-shaped ice hole: knitted red thumb seam and checker dither form a tiny sled runner; a cream mitten cuff frames the opening.",
+      "Low-horizon panoramic frozen canal: dozens of red mitten seals and flipped sleds cross ordered lanes toward a flat red-brick quay; broad ice-blue lower band.",
+      "Close reaction shot: a cream canal cat bats a mitten seal at center, its outline radiating seal flippers and sled runners alternately; surprised skaters lean in from four sides.",
+      "Quiet medium view: one red mitten pair rests as a seal near a small sled shadow; open pale top and smooth ice-blue lower third.",
+      "Wide edge-led finale: a continuous red mitten-sled caravan sweeps from the left quay into centered ice, trailing seal-shaped holes that freeze into a zigzag path."
+    ]
+  },
+  {
     "id": "pack-20270102-104203",
     "release_tag": "wallpapers-0001",
     "created_at": "2027-01-02T10:42:33Z",
