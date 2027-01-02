@@ -1,5 +1,67 @@
 [
   {
+    "id": "pack-20270102-065400",
+    "release_tag": "wallpapers-0001",
+    "created_at": "2027-01-02T06:54:22Z",
+    "theme_zh": "浇小树，缩园丁",
+    "title_en": "Water the Sapling, Shrink the Gardener",
+    "description_en": "A bright batik-textile series about a pocket courtyard tree that grows one storey per watering while its gardeners shrink to leaf size; capping the can reverses the scale. Designed as full-bleed vertical wallpapers with quiet top space and calm lower color bands.",
+    "tags": [
+      "batik tree wallpaper",
+      "scale reversal illustration",
+      "tiny gardener art",
+      "indigo watering can",
+      "bright textile mobile wallpaper",
+      "whimsical courtyard tree"
+    ],
+    "seo": {
+      "category": "fantasy",
+      "subjects": [
+        "indigo watering can pour",
+        "leaf-sized apron gardener",
+        "button-stacked stump",
+        "storey-growing pocket tree"
+      ],
+      "colors": [
+        "cream",
+        "green",
+        "indigo"
+      ],
+      "primary_keyword": "batik tree wallpaper"
+    },
+    "resolution": "2160x3840",
+    "count": 9,
+    "cover_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_cover.jpg",
+    "cover_en_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_cover_en.jpg",
+    "preview_urls": [
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_01.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_02.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_03.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_04.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_05.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_06.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_07.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_08.webp",
+      "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_preview_09.webp"
+    ],
+    "waffo_product_id": "PROD_6xdToQl8x8vujIrcdNg72i",
+    "waffo_environment": "live_mode",
+    "price_cents": 299,
+    "currency": "USD",
+    "sample_url": "https://github.com/zerokkcoder/wallpaper-assets/releases/download/wallpapers-0001/pack-20270102-065400_sample_1080.jpg",
+    "preview_descriptions": [
+      "A tiny cinnabar-aproned gardener tips an oversized indigo watering can toward a pocket tree; the trunk visibly stretches one storey while the gardener shrinks beside the spout.",
+      "From a high flat view, a huge watering can rim frames one leaf-sized gardener and a single sapling; broad cream field isolates the scale reversal.",
+      "After the pour, shrunken gardeners stack fallen leaves into roof panels while a giant pear-fruit hangs above like a house; layered courtyard bands show the consequence.",
+      "A gardener caps the watering can on a button-stacked stump; the tree contracts to a seed and the gardener grows back tall against a broad low cream band.",
+      "Macro view through a batik crackle leaf: a tiny gardener pours one drop from the oversized spout, and the droplet's ring opens into a new branch storey.",
+      "Whole courtyard reveals the pocket tree now a stacked tower of branches, with leaf-sized gardeners sailing leaf boats between fruit rooms and flat indigo ground below.",
+      "A small apron gardener stands on a leaf ledge with arms lifted as a fallen pear rolls past like a wheel; a snail neighbor carries a seed on its shell.",
+      "Simplified batik tree silhouette leans from left edge over three calm marigold bands filling the lower third, one tiny watering-can shape in open cream sky.",
+      "Restored gardeners sit in a ring around the seed, passing the oversized watering can as a planter; a new sapling rises at center and sends leaves outward like spokes."
+    ]
+  },
+  {
     "id": "pack-20270101-201455",
     "release_tag": "wallpapers-0001",
     "created_at": "2027-01-01T20:15:28Z",
